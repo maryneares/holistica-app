@@ -29,6 +29,7 @@ const APP_SHELL = [
   '/holistica-retention.css',
   '/assets/fonts/league-spartan-latin.woff2',
   '/assets/fonts/league-spartan-latin-ext.woff2',
+  '/assets/brand/lotus-white.png',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png'

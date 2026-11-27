@@ -16,3 +16,13 @@
 #dayLogSummary button{font-family:inherit;font-size:14px;line-height:1.4;border:1px solid #ddd1eb;border-radius:22px;padding:12px 14px;color:#66508e;background:transparent;white-space:normal}
 #dayLogSummary button[data-hr-next]{background:linear-gradient(110deg,#795fb4,#b48bc1);color:white;border:0}
 #dayLogSummary .hr-counts>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.4;min-width:0;padding:12px 6px}
+.hf-track .hf-ok b{background:#fff;color:#7b62b5}.hf-track .hf-now b{box-shadow:0 0 0 5px #ffffff40}.hf-track .hf-ok span{opacity:.85}
+.hf-alt{display:flex;gap:8px;margin-top:10px}.hf-alt button{flex:1;border:1px solid #ffffff70;border-radius:18px;background:#ffffff1f;color:#fff;padding:11px 6px;font:600 14px 'League Spartan',sans-serif;cursor:pointer}
+.hf-feel button{padding:14px 6px;font-size:15px}
+.hf-links{display:flex;justify-content:center;gap:18px;margin-top:14px}.hf-link{border:0;background:none;color:#fff;opacity:.85;text-decoration:underline;font:500 13px 'League Spartan',sans-serif;cursor:pointer;padding:4px}
+.hf-next{display:grid;gap:8px;margin-top:6px}.hf-next button{display:flex;justify-content:space-between;align-items:center;border:0;border-radius:18px;background:#fff;color:#5f4996;padding:14px 18px;font:600 15px 'League Spartan',sans-serif;cursor:pointer;text-align:left}.hf-next span{font-size:22px;line-height:1;color:#c77f50}
+#hfSheet{position:fixed;inset:0;z-index:10050;background:#2a1f4566;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}#hfSheet.open{opacity:1;pointer-events:auto}
+.hf-sheet-card{position:relative;width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#faf8ff;border-radius:28px 28px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .3s}#hfSheet.open .hf-sheet-card{transform:none}
+.hf-sheet-close{position:absolute;top:12px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:#ede8fa;color:#5b4ea8;font:600 22px/1 sans-serif;cursor:pointer;z-index:2}
+#hfSheet .hf-panel{margin:0;border:0;padding:10px 4px 0;background:transparent}body.hf-sheet-open{overflow:hidden}
+@media(prefers-reduced-motion:reduce){#hfSheet,.hf-sheet-card{transition:none}}

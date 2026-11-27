@@ -68,4 +68,10 @@
 }
 /* Photos des cartes : remplissent le cadre, centrées sur le personnage (27/11/2026). */
 .hspt-ex .hspt-ph{display:block;position:relative;padding:0;aspect-ratio:4/5;overflow:hidden;background:#efeaf8}
-.hspt-ex .hspt-ph img{position:absolute;display:block;max-width:none;height:auto;aspect-ratio:auto;object-fit:fill;background:none;filter:brightness(1.06) saturate(.95)}
+.hspt-ex .hspt-ph img{position:absolute;display:block;max-width:none;height:auto;aspect-ratio:9/16;object-fit:cover;background:none;filter:brightness(1.06) saturate(.95)}
+.hspt-entry .hspt-entry-image{aspect-ratio:16/9;height:auto;max-height:none;object-fit:cover;object-position:50% 55%;background:#fff}
+/* Routines (27/11/2026) : lecteur au-dessus de la barre de navigation, progression et titre remontés. */
+.routine-player.open:not(.rp-intro-mode){z-index:760}
+.routine-player.open.rp-intro-mode{z-index:760}
+.routine-player:not(.rp-intro-mode) .rp-progress{margin-top:50px}
+.routine-player:not(.rp-intro-mode) .rp-title{top:calc(env(safe-area-inset-top) + 82px)}

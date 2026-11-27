@@ -16,7 +16,7 @@
  function titleOf(text){return [...document.querySelectorAll('#mouvement .sec-stacked')].find(el=>el.textContent.includes(text));}
  function panel(id){const scroll=document.querySelector('#mouvement > .scroll');let p=$('shPanel-'+id);if(!p&&scroll){p=document.createElement('section');p.id='shPanel-'+id;p.className='sh-panel';p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','shTab-'+id);scroll.append(p);}return p;}
  function adopt(id,nodes){const p=panel(id);if(!p)return;nodes.filter(Boolean).forEach(n=>{if(n.parentElement!==p)p.append(n);});}
- function counts(){const v=typeof VIDEOS!=='undefined'?VIDEOS.length:0,pr=typeof PROGRAMS!=='undefined'?PROGRAMS.length:0;return {library:v?v+' séances · Yoga, Pilates…':'Yoga · Pilates · Méditation',programmes:pr?pr+' programme'+(pr>1?'s':'')+' guidé'+(pr>1?'s':''):'Pas à pas'};}
+ function counts(){const v=typeof VIDEOS!=='undefined'?VIDEOS.length:0,pr=typeof PROGRAMS!=='undefined'?PROGRAMS.length:0;return {library:v?v+' séances en libre':'Yoga · Pilates · Méditation',programmes:pr?pr+' programme'+(pr>1?'s':'')+' guidé'+(pr>1?'s':''):'Pas à pas'};}
  function build(){
   const screen=$('mouvement'),scroll=screen?.querySelector(':scope > .scroll');if(!scroll)return;
   let hub=$('shHub');

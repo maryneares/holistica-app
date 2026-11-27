@@ -66,3 +66,6 @@
   color:#60479c;
   -webkit-text-fill-color:#60479c;
 }
+/* Photos des cartes : remplissent le cadre, centrées sur le personnage (27/11/2026). */
+.hspt-ex .hspt-ph{display:block;position:relative;padding:0;aspect-ratio:4/5;overflow:hidden;background:#efeaf8}
+.hspt-ex .hspt-ph img{position:absolute;display:block;max-width:none;height:auto;aspect-ratio:auto;object-fit:fill;background:none;filter:brightness(1.06) saturate(.95)}

@@ -1,0 +1,36 @@
+/* Holistica weekly menus: same typeface and violet/peach palette as the app. */
+.hwm-week{position:relative;isolation:isolate;overflow:hidden;margin:20px 16px;padding:24px 20px;border:1px solid #a995d3;border-radius:30px;background:linear-gradient(145deg,#6554a8 0%,#8870b9 58%,#b58bbf 100%);color:#fff;box-shadow:0 14px 34px #66529719;font-family:'League Spartan',sans-serif;animation:hwm-appear .6s cubic-bezier(.2,.8,.2,1) both}
+.hwm-week::before,.hwm-week::after{content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%;background:#ffffff09}
+.hwm-week::before{width:270px;height:270px;right:-140px;top:-100px}
+.hwm-week::after{width:220px;height:220px;left:-130px;bottom:-100px}
+.hwm-week h2{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.5px;margin:0 0 12px;color:#ffd0a5;background:linear-gradient(100deg,#ffe0b8 0%,#ffc18c 48%,#f4a783 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hwm-week h2 em{font-style:normal;color:inherit;background:none}
+.hwm-week p{font-size:15px;font-weight:400;line-height:1.55;margin:10px 0 18px;color:#fff}
+.hwm-week label{display:block;font-size:14px;font-weight:600;line-height:1.4;margin:14px 0 6px;color:#fff}
+.hwm-week select{display:block;width:100%;max-width:100%;padding:12px 14px;margin-top:7px;border:1px solid #ffffff80;border-radius:16px;background:#fff;color:#504275;font:500 14px 'League Spartan',sans-serif;line-height:1.4}
+.hwm-weeknav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:22px 0 20px;padding:0}
+.hwm-weeknav button{display:grid;place-items:center;min-width:0;min-height:42px;padding:5px 0;border:1px solid #ffffff70;border-radius:50%;background:#ffffff12;color:#fff;font:600 16px 'League Spartan',sans-serif;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.hwm-weeknav button[aria-pressed=true]{background:linear-gradient(140deg,#ffe1be,#f2af8b);border-color:#ffdcba;color:#493365;box-shadow:0 4px 14px #422b6330;animation:hwm-day-pop .35s cubic-bezier(.2,.9,.25,1.2) both}
+.hwm-weeknav button:active{transform:scale(.94)}
+.hwm-week button:focus-visible,.hwm-week select:focus-visible,.hwm-week summary:focus-visible{outline:3px solid #ffdbaf;outline-offset:4px}
+.hwm-week>h3{margin:0 0 14px;font-size:21px;line-height:1.3;font-weight:700;color:#ffdbaf;animation:hwm-day-in .35s ease-out both}
+.hwm-weekmeal{display:flex;align-items:center;gap:13px;margin:12px 0;padding:11px;border:1px solid #ffffffc9;border-radius:21px;background:#fffcff;box-shadow:0 5px 14px #4931680c;animation:hwm-meal-in .45s cubic-bezier(.2,.75,.2,1) both}
+.hwm-weekmeal:nth-of-type(2){animation-delay:45ms}.hwm-weekmeal:nth-of-type(3){animation-delay:90ms}.hwm-weekmeal:nth-of-type(4){animation-delay:135ms}.hwm-weekmeal:nth-of-type(5){animation-delay:180ms}
+.hwm-weekmeal img{width:70px;height:70px;flex:none;object-fit:cover;border-radius:16px;background:#eee7f8}
+.hwm-weekmeal>div{min-width:0;flex:1}
+.hwm-weekmeal button{display:block;width:100%;background:none;border:0;padding:3px 0;text-align:left;color:#3e3358;font:700 16px 'League Spartan',sans-serif;line-height:1.25;min-height:44px;cursor:pointer}
+.hwm-week small{display:block;font-size:12px;font-weight:400;line-height:1.5;color:#fff;margin-top:8px}
+.hwm-weekmeal small{color:#8670ad;font-size:12px;font-weight:600;margin:0;text-transform:uppercase;letter-spacing:.35px}
+.hwm-week fieldset{border:0;padding:0;margin:16px 0}.hwm-weeklegend{font-weight:700;color:#ffdbaf}
+.hwm-week [data-week-done],.hwm-week [data-week-original]{width:100%;padding:14px;border:0;border-radius:24px;background:#fff;color:#6a529b;font:700 16px 'League Spartan',sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.hwm-weeknote{padding:15px 16px;background:#ffffff16;border:1px solid #ffffff36;border-radius:20px}
+.hwm-weekdetails{margin:20px 0;padding:15px;border:1px solid #ffffff50;border-radius:20px;background:#ffffff09}
+.hwm-weekdetails summary{font-size:15px;line-height:1.4;font-weight:600;cursor:pointer;color:#fff}
+.hwm-week [data-week-recipe]{padding:18px 0 4px;animation:hwm-day-in .35s ease-out both}.hwm-week [data-week-recipe] h3{color:#ffdbaf;font-size:22px}.hwm-week [data-week-recipe] ul{padding-left:20px;margin:16px 0;line-height:1.6;font-size:15px}
+@media(hover:hover){.hwm-weekmeal:hover{box-shadow:0 8px 18px #49316824}.hwm-weeknav button:hover{background:#ffffff30}.hwm-weeknav button[aria-pressed=true]:hover{background:#ffdbaf}.hwm-week [data-week-done]:hover{transform:translateY(-2px);box-shadow:0 6px 15px #49316826}}
+@media(max-width:350px){.hwm-week{padding:22px 15px;margin-left:12px;margin-right:12px}.hwm-weeknav{gap:4px}.hwm-week h2{font-size:27px}.hwm-weekmeal img{width:58px;height:64px}.hwm-weekmeal button{font-size:15px}}
+@keyframes hwm-appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hwm-meal-in{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hwm-day-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hwm-day-pop{0%{transform:scale(.9)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hwm-week,.hwm-week *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

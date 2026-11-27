@@ -1,0 +1,12 @@
+.care-intro{padding:20px 22px 0}.care-intro h2{font-size:26px}.care-intro p{font-size:17px;line-height:1.5;color:#4b3a5f}.care-card{overflow:hidden;margin:20px;border:1px solid #e2d5ef;border-radius:25px;background:#fff;box-shadow:0 7px 22px #44325e0a}.care-card>img{display:block;width:100%;height:175px;object-fit:cover;background:#f5effa}.care-card>div{padding:20px}.care-card h3{font-size:25px;line-height:1.25;margin:0 0 10px;background:linear-gradient(105deg,#b64d15,#d78632);background-clip:text;-webkit-background-clip:text;color:transparent}.care-card p{color:#292132;font-size:17px;line-height:1.5;margin:0 0 18px}.care-card button{display:block;width:100%;border:0;border-radius:16px;padding:15px;background:linear-gradient(110deg,#7557ad,#ab82bd);color:#fff;font:700 17px 'League Spartan',sans-serif;cursor:pointer}.care-nav .ni-ic svg{display:block;width:24px;height:24px}#naturoBody>[hidden]{display:none!important}.astro-naturo-card{margin-bottom:24px}
+
+.care-locked,.care-upgrade{margin:20px 0;padding:22px;border:1px solid #ded0ed;border-radius:22px;background:linear-gradient(130deg,#fdfaff,#eee4f8);color:#30233f;text-align:left}.care-locked>span{font-size:27px}.care-locked h3,.care-upgrade h3{color:#9d521e;font-size:23px;margin:10px 0}.care-upgrade p,.care-locked p{font-size:17px;line-height:1.5}.care-upgrade a{display:block;padding:14px;border-radius:14px;background:#7554a6;color:white;font-weight:700;text-decoration:none}.care-locked .care-upgrade{margin-bottom:0;padding:0;border:0;background:none}#soinsBody>.care-upgrade{margin:20px}
+
+/* Care covers match the naturopathy dossier cards. */
+.hqh-entry.care-entry-illustrated{padding:0;overflow:hidden;background:#fff;border:1px solid #e2d5ef;box-shadow:0 7px 22px #44325e0a;color:#292132}
+.care-entry-photo{display:block;width:100%;height:auto;aspect-ratio:1.8;object-fit:cover;background:#f5effa}
+.care-entry-copy{padding:22px}
+.care-entry-copy small{color:#786393}
+.care-entry-copy strong{background:linear-gradient(105deg,#b64d15,#d78632);background-clip:text;-webkit-background-clip:text;color:transparent}
+.care-entry-copy span{color:#292132;font-size:16px;line-height:1.5}
+.care-entry-copy b{background:linear-gradient(110deg,#7557ad,#ab82bd);color:#fff}

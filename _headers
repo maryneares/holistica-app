@@ -6,3 +6,6 @@
 
 /manifest.json
   Cache-Control: no-cache, must-revalidate
+
+/holistica-push.js
+  Cache-Control: no-cache, must-revalidate

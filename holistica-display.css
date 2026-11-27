@@ -1,0 +1,39 @@
+@font-face {
+  font-family: 'League Spartan';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(assets/fonts/league-spartan-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'League Spartan';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(assets/fonts/league-spartan-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Holistica mobile : keep the original colours, remove clipped headings. */
+#cycleCard .cycle-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-width:0;margin-bottom:16px}
+#cycleCard .cycle-head-l{flex:1 1 auto;min-width:0;flex-wrap:wrap}
+#cycleCard .cycle-badge{font-size:14px;line-height:1.2;padding:8px 13px;max-width:100%;white-space:normal}
+#cycleCard #cycleDayLbl{flex:1 0 100%;min-width:0;max-width:100%;text-align:left;line-height:1.4;color:#fff}
+#cycleCard #cycleDayLbl b{font-size:23px;line-height:1.2;letter-spacing:.1px;margin-bottom:6px;color:#fff}
+#cycleCard #cycleDayLbl b small{font:500 15px/1.2 'League Spartan',sans-serif;color:#fff}
+#cycleCard #cycleDayLbl span{font-size:14px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;color:#fff}
+#cycleCard #cycleDayLbl .cycle-next-date{font-size:13px;opacity:.9;margin-top:2px}
+#cycleCard .cycle-bar{width:100%;margin-bottom:14px}
+#cycleCard .cycle-msg-t{font-size:18px;line-height:1.35}
+#cycleCard .cycle-msg{font-size:15px;line-height:1.6}
+/* Same gradient and typography, less height for the optional daily check-in. */
+#simpleDay[data-question]{padding:18px;border-radius:24px;margin:16px 20px}
+#simpleDay[data-question]>small{font-size:10px;letter-spacing:.65px}
+#simpleDay[data-question] h2{font-size:23px;line-height:1.15;margin:10px 0 15px;letter-spacing:0}
+#simpleDay[data-question] .hs-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#simpleDay[data-question] .hs-choices button{min-height:47px;min-width:0;padding:11px 12px;border-radius:14px;font-size:15px;line-height:1.25;text-align:center;overflow-wrap:break-word}
+#simpleDay[data-question] .hs-choices button:last-child:nth-child(odd){grid-column:1/-1}
+#simpleDay[data-question] .hs-link{font-size:13px;line-height:1.4;padding:10px 0 0;margin-top:10px;text-align:left;min-height:36px}
+.dos-img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto;display:block}
+.dos-mini-body{min-width:0}.dos-mini-days{font-size:13px;line-height:1.4;margin-top:5px}
+@media(max-width:350px){#simpleDay[data-question]{margin:14px 16px;padding:16px}#simpleDay[data-question] h2{font-size:21px}#simpleDay[data-question] .hs-choices button{font-size:14px}#cycleCard{margin-left:16px;margin-right:16px;padding:18px}}

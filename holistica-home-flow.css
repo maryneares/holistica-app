@@ -26,3 +26,4 @@
 .hf-sheet-close{position:absolute;top:12px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:#ede8fa;color:#5b4ea8;font:600 22px/1 sans-serif;cursor:pointer;z-index:2}
 #hfSheet .hf-panel{margin:0;border:0;padding:10px 4px 0;background:transparent}body.hf-sheet-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#hfSheet,.hf-sheet-card{transition:none}}
+.hf-top>p{margin-bottom:16px}

@@ -1186,6 +1186,23 @@ body.rp-open.rp-fullscreen .bnav{display:none !important;}
 <link rel="stylesheet" href="holistica-display.css">
 <script src="holistica-no-starch-data.js"></script><script src="holistica-nutrition-month-core.js"></script><script src="holistica-nutrition-core.js"></script><script src="holistica-portions-core.js"></script><script src="holistica-recipe-data.js"></script><script src="holistica-recipe-core.js"></script><script src="holistica-video-data.js"></script><script src="holistica-video-core.js"></script><script src="holistica-catalogue-core.js"></script>
 <link rel="stylesheet" href="holistica-reorganisation.css">
+<style id="hc-video-layout">
+/* 27/11/2026 : liste des séances plus lisible et lecteur vidéo en 16:9 au-dessus du contenu. */
+.mv-title{font-size:14.5px!important;line-height:1.35!important;font-weight:400!important}
+.mv-title .mv-title-main{display:block;font-weight:700;color:var(--ink)}
+.mv-title .mv-title-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:13px;font-weight:400;color:var(--ink-l);line-height:1.4}
+.vdetail{padding-top:calc(var(--app-safe-top) + 62px)}
+.vdetail>*{flex-shrink:0}
+.vdetail .vd-back{position:absolute;top:calc(var(--app-safe-top) + 8px)!important;left:14px;background:var(--lav-pale);color:var(--purple);box-shadow:none}
+.vdetail .vd-player{height:auto;aspect-ratio:16/9;width:100%}
+.vdetail .vd-fs-btn{top:10px;bottom:auto;right:10px;padding:6px 11px;font-size:12.5px}
+@media (orientation:landscape) and (max-height:520px){
+ .vdetail.open{padding-top:0;max-width:none}
+ .vdetail.open .vd-player{position:fixed;inset:0;z-index:30;aspect-ratio:auto;height:100%}
+ .vdetail.open .vd-back{z-index:40;top:12px!important;background:rgba(0,0,0,.45);color:#fff}
+ .vdetail.open .vd-fs-btn{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -6497,6 +6514,13 @@ function renderProgramDetail(){
  document.getElementById('pdWeeksList').innerHTML=weeksHtml.join('')||'<div class="empty">Les vidéos de ce parcours arrivent bientôt.</div>';
 }
 
+// Titre de séance : partie principale en gras, précision secondaire plus discrète.
+function mvTitleHtml(title){
+ const s=String(title||'').replace(/\s*\|\s*Maryne Ar[eè]s\s*$/i,'').trim();
+ const m=s.match(/^(.{8,}?)\s+(?:[—–|:-])\s+(.+)$/);
+ if(!m)return '<span class="mv-title-main">'+esc(s)+'</span>';
+ return '<span class="mv-title-main">'+esc(m[1])+'</span><span class="mv-title-sub">'+esc(m[2])+'</span>';
+}
 function renderMv(){
  if(isFreeDemo()){if(document.getElementById('freeDemoScreen')?.classList.contains('active')&&demoRoute==='mouvement')renderFreeDemo('mouvement');return;}
  renderMvCalendar();
@@ -6518,9 +6542,9 @@ function renderMv(){
  const locked=isContentLocked(v);
  if(locked){
  const badge=badgeById(v.unlock_badge);
- return `<div class="mv-card mv-locked" onclick="toast('🔒 Débloque le badge « ${badge?.n||'?'} » pour accéder à cette séance')"><div class="mv-th"><img src="https://img.youtube.com/vi/${v.ytId}/mqdefault.jpg" loading="lazy" decoding="async" width="320" height="180" onerror="this.style.display='none'"><div class="mv-lock-overlay">🔒</div></div><div class="mv-info"><div class="mv-cat">${v.cat}</div><div class="mv-title">${v.title}</div><div class="mv-tags"><span class="mv-tag">${badge?badge.e+' '+badge.n:'Bonus'}</span></div><div style="font-size:12.5px;color:var(--ink-l);margin-top:3px;">${badgeUnlockHint(badge)}</div></div></div>`;
+ return `<div class="mv-card mv-locked" onclick="toast('🔒 Débloque le badge « ${badge?.n||'?'} » pour accéder à cette séance')"><div class="mv-th"><img src="https://img.youtube.com/vi/${v.ytId}/mqdefault.jpg" loading="lazy" decoding="async" width="320" height="180" onerror="this.style.display='none'"><div class="mv-lock-overlay">🔒</div></div><div class="mv-info"><div class="mv-cat">${v.cat}</div><div class="mv-title">${mvTitleHtml(v.title)}</div><div class="mv-tags"><span class="mv-tag">${badge?badge.e+' '+badge.n:'Bonus'}</span></div><div style="font-size:12.5px;color:var(--ink-l);margin-top:3px;">${badgeUnlockHint(badge)}</div></div></div>`;
  }
- return `<div class="mv-card" onclick="openVD('${v.id}')"><div class="mv-th"><img src="https://img.youtube.com/vi/${v.ytId}/mqdefault.jpg" loading="lazy" decoding="async" width="320" height="180" onerror="this.style.display='none'"><div class="mv-play">${done?'✓':'▶'}</div></div><div class="mv-info"><div class="mv-cat">${v.cat}</div><div class="mv-title">${v.title}</div><div class="mv-tags"><span class="mv-tag">⏱ ${v.dur}</span>${done?'<span class="mv-tag" style="background:rgba(91,78,168,0.15);color:var(--purple);font-weight:700">✓ Fait</span>':''}</div></div></div>`;
+ return `<div class="mv-card" onclick="openVD('${v.id}')"><div class="mv-th"><img src="https://img.youtube.com/vi/${v.ytId}/mqdefault.jpg" loading="lazy" decoding="async" width="320" height="180" onerror="this.style.display='none'"><div class="mv-play">${done?'✓':'▶'}</div></div><div class="mv-info"><div class="mv-cat">${v.cat}</div><div class="mv-title">${mvTitleHtml(v.title)}</div><div class="mv-tags"><span class="mv-tag">⏱ ${v.dur}</span>${done?'<span class="mv-tag" style="background:rgba(91,78,168,0.15);color:var(--purple);font-weight:700">✓ Fait</span>':''}</div></div></div>`;
  }).join('')||'<div style="text-align:center;padding:40px 20px;color:var(--ink-l);">Aucune séance dans ce filtre</div>';
 }
 
@@ -6598,11 +6622,11 @@ async function openVD(id){
  ytPlayer=new YT.Player('vdIframe',{
  videoId:v.ytId,
  width:'100%',height:'100%',
- playerVars:{autoplay:0,rel:0,playsinline:1,...(/^https?:$/.test(location.protocol)?{origin:location.origin}:{})},
+ playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,...(/^https?:$/.test(location.protocol)?{origin:location.origin}:{})},
  events:{
- onReady:()=>{if(requestToken!==videoOpenToken)return;clearTimeout(videoReadyTimer);document.getElementById('vdPlaybackMessage').hidden=true;},
+ onReady:(e)=>{if(requestToken!==videoOpenToken)return;clearTimeout(videoReadyTimer);document.getElementById('vdPlaybackMessage').hidden=true;try{e.target.playVideo();}catch(err){}},
  onError:(e)=>{if(requestToken===videoOpenToken)showVideoError(e.data);},
- onAutoplayBlocked:()=>{if(requestToken===videoOpenToken)toast('Appuie sur ▶ dans la vidéo pour démarrer.');},
+ onAutoplayBlocked:()=>{if(requestToken!==videoOpenToken)return;try{ytPlayer.mute();ytPlayer.playVideo();toast('La vidéo démarre sans le son : touche-la pour l’activer.');}catch(err){toast('Appuie sur ▶ dans la vidéo pour démarrer.');}},
  onStateChange:(e)=>{
  if(requestToken!==videoOpenToken)return;
  if(e.data===YT.PlayerState.PLAYING)startWatchTracking();

@@ -1,5 +1,5 @@
 importScripts('/holistica-public-images.js');
-const CACHE_NAME = 'holistica-cache-v41-retouches-20261127';
+const CACHE_NAME = 'holistica-cache-v42-seances-20261127';
 const APP_SHELL = [
   '/index.html',
   '/holistica-home-flow.js',

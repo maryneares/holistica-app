@@ -1,0 +1,534 @@
+{
+  "source": "Netlify production deployment",
+  "site_url": "https://app.holisticaclub.com",
+  "deploy_id": "6b02a2e4cd89b659f27914c0",
+  "published_at": "2026-11-22T08:08:09.192Z",
+  "files": 1076,
+  "available_functions": [
+    {
+      "n": "analyze-food-photo",
+      "d": "1d7769b4efb83a5109ee5d9f900622c65d12ee4f9a05e7da762e77798c1d2028",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "ec08fd98943b66726e8f5fc3fd68c848b54737fee9ff35c8f1eab6d7ab603fc0",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 278913,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:07:50.499Z",
+      "a": "744462750083",
+      "oid": "4aed7f575c7098fccfaf274c6b6e8626637bdb535f3b87a68b2da875a4b1dd0c",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "apply-retention-discount",
+      "d": "6c473064f1b507465435c8d97614e8f5d94d4f0d57c1d204d901aa756553731d",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "1d647f9821c022b4df2f3bce8cd386551ee414629545a50c43b3690c2bb54aac",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 548305,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:07:51.152Z",
+      "a": "365020585580",
+      "oid": "3bb326590343e1765bf1f3d2962b956aafdc67f456a58a3f3aef27b51d41125b",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "astro-calculate",
+      "d": "f44c6530418e70559c78085e1ff2fbc2ec208bd18c62b33d0dabb853caaa5468",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "71043aad2ee72395298576b9869cd96dde0cf62f274866849ae8d566b177f32e",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 566624,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:07:51.464Z",
+      "a": "432178210257",
+      "oid": "ca9b123e413ada746185ffc86863efd4a3cda3ceaf65aee24178c186420ce497",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "audit-from-stripe",
+      "d": "e70c382403060b428fc16230fe881073c6aed730b9ba688200300f251f59c066",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "f37a40f9a0195189fbbb936d3bb8357b9fc9065d6696b1ae260487e8056e0aca",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 549804,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:07:51.225Z",
+      "a": "721675016263",
+      "oid": "aab9eab4ded049e00afd7b663ebf86311cc81a63f0b18f77733487bd153ee270",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "backfill-stripe-ids",
+      "d": "81597e1f06919d0ba9de239ad1d1a48750e2a46db28c1192a42184303939927a",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "c44927328cb4efae547c06f97c7781171fd2c557f28a02f5c93d7303c3664af1",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 548666,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:07:51.222Z",
+      "a": "280498193797",
+      "oid": "3c21893a2b6f6f5e1859ef0f60d41c2cee894f446f6269a964580e3796166aff",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "claim-pending-subscription",
+      "d": "23e89f0253c00c8a924684fd3b89b69db20738498b68b2a5ec39432f799a7317",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "bootstrapVersion": "2.24.0",
+        "runtimeAPIVersion": 2
+      },
+      "p": 10,
+      "id": "fc10879288e831a7e8974aae9f28ecf159eff1e2bc7ad117ecab9a256fcae832",
+      "a": "576197671174",
+      "c": "2026-10-29T07:05:49.412Z",
+      "im": "stream",
+      "m": 1024,
+      "obl": "netlify-observability-extension",
+      "oblv": 32,
+      "oid": "3605cc1b97db5fd4a96ca4e82de1188461ea2d93a3cdf5ea4cb1103f5311e0e7",
+      "r": "nodejs24.x",
+      "rg": "us-east-1",
+      "s": 910909
+    },
+    {
+      "n": "create-portal-session",
+      "d": "93dc32db4a31cc2acc825cf44da1c5df4aa59cf398bfac7f4a6017999f2c0cdd",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "bootstrapVersion": "2.24.0",
+        "runtimeAPIVersion": 2
+      },
+      "p": 10,
+      "id": "43282ba2d366fcd677dee89f54ca5fb68c9813632c82e484ba2c59be55640c95",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 955596,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:07:53.734Z",
+      "a": "677604543295",
+      "oid": "e7e348d5748b5ab17b33411a900b6c6f626adf6f91ba494f64f0f4cf4266f5f1",
+      "im": "stream",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "crm-campaigns",
+      "d": "53ea639909689a5a52bbced711eb1a18887cdc2ee1d9d85826e8c02da32d2af5",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "c9255c2d88289eb52dcd174cde227e42328d86e8e941a97df258d86953d9ee0d",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 482011,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:07:55.821Z",
+      "a": "455921291397",
+      "oid": "d2d31dbeed8ec68b45438f49a41df4b306f4cd2a899b1bb01b4fece6faa138fd",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "crm-form-public",
+      "d": "84ae34912a450ba1ab0a519e378c97879a05170521af41d323c512db4521f02f",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "14a4762149ec0010295789f15f8c37bd63efb330bd0e82aa2ea43cbcfe11f3ea",
+      "a": "924105187622",
+      "c": "2026-10-29T07:05:54.818Z",
+      "m": 1024,
+      "obl": "netlify-observability-extension",
+      "oblv": 32,
+      "oid": "9a764f9cb92435f698766eaea29de536b9be2ede32367cb9d2d5c6f37cb4f062",
+      "r": "nodejs24.x",
+      "rg": "us-east-1",
+      "s": 464159
+    },
+    {
+      "n": "crm-forms",
+      "d": "075e3e827049bb58b8d3b9564eaa5cbe5a232ddff6ffeaf7726ab2cff9e921d8",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "183d0bfdc0fa3857d651bd72f38b109111608998e539559b19979ce48385b83f",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 481820,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:07:55.813Z",
+      "a": "169879185114",
+      "oid": "48799969f5b4c46e2bf6f92858eea7029676611a7691da994e09b91851729e86",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "crm-get-lists",
+      "d": "e08bbd72a9949a9c79ea6f6b6d4cc4b51be3e3faecd0b38286d02cfb3c983b96",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "e9a382b99df6418216abdba66e65045c9a3d664c6e2a735b31f5b243600d95c1",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 482222,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:07:58.060Z",
+      "a": "358297490086",
+      "oid": "8a7bd7d78956032266dd69a378931c3aa4c25c02bcbb1904ed6f42fc166c64e6",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "crm-import-contacts",
+      "d": "4b7a2e58e47f90aaecb03cc6ca38976f0a75f751e8a2123252e8eb70bbc1002c",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "850c8dcb09f18391d679ffdd32ccd45244ad9d75bd9499fc3586a3b3ac8573b7",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 482218,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:07:57.602Z",
+      "a": "517001624662",
+      "oid": "599b8df05e15f815c95f8bcd93c81401ab8e8e304730c34687f1e951710dd45c",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "crm-send-campaign",
+      "d": "b9b90ff5f7157a4592a27fe0b408b46d57f2157dde2f354a8af39370b4d3a368",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "bootstrapVersion": "2.24.0",
+        "runtimeAPIVersion": 2
+      },
+      "p": 10,
+      "id": "8cb50e1f6f9c9e69e7b9ef637a292c8cc05b23c2175a509f381349535e151f9b",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 958206,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:08:00.376Z",
+      "a": "169879185114",
+      "oid": "8bf91f8c65457f7b99bda2890bec5587d1e342590b3fabdc0eae594da9d7c3f5",
+      "im": "stream",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "crm-send-scheduled-campaigns",
+      "d": "c3eb40eb6e276f67f3e607f6153dcdc84fa9d4141ce498cb78daf6f3f804d55b",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "bootstrapVersion": "2.24.0",
+        "runtimeAPIVersion": 2
+      },
+      "p": 10,
+      "id": "6c0f5aa80d900fc2350ea93ff1ae04fc84480000ff6409cfadaee2a51ed4fa5b",
+      "a": "248678918660",
+      "c": "2026-10-29T07:06:00.660Z",
+      "im": "stream",
+      "m": 1024,
+      "obl": "netlify-observability-extension",
+      "oblv": 32,
+      "oid": "266f9b80e4ba3beb94b3708b770355a3b9be62128a9d2e108c805ef0891cb77d",
+      "r": "nodejs24.x",
+      "rg": "us-east-1",
+      "s": 914133
+    },
+    {
+      "n": "crm-templates",
+      "d": "3e37cf179473e404adc0698803c9a79b09696b5db1b520062ec4ed7a942eb773",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "f90b719048e1636d99df466a517b8be7f2d446c196765c395943f84ac22d5cd2",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 481720,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:07:58.219Z",
+      "a": "677604543295",
+      "oid": "92b564f447ddfa18c3e4aef480d38f50c3e0d209010c180da0ee537dc455a153",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "crm-unsubscribe",
+      "d": "b826ac0accfe81d5905c80eb4577225da11b0bb4a3c10f52d23b260b2d887939",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "327a8a98b884a458e4810e6039d209f095d70f16868961d3534686dca87cef1b",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 482083,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:08:01.966Z",
+      "a": "791439993187",
+      "oid": "3d52b7812d94c5902dcd6bae347e6bb3fea42374d795e6351ba68a29b03c4040",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "delete-account",
+      "d": "0c704f6503f2516c114bfa52555591336e720d16f569af1b8e8947bdefe0344f",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "bootstrapVersion": "2.24.0",
+        "runtimeAPIVersion": 2
+      },
+      "p": 10,
+      "id": "fb79ae560a75fc608787dc8635f3af89329ebc10b177444316eb4ba34a254eab",
+      "a": "029622199099",
+      "c": "2026-10-29T07:06:06.225Z",
+      "im": "stream",
+      "m": 1024,
+      "obl": "netlify-observability-extension",
+      "oblv": 32,
+      "oid": "640c5383d345a747ae2a68470b82ed3e939762709ada9b8d8359defacca3b86b",
+      "r": "nodejs24.x",
+      "rg": "us-east-1",
+      "s": 908867
+    },
+    {
+      "n": "expire-transformation",
+      "d": "9aa0586342a5e0d3200918f3fa16d0208236c69e342cf94aa24d8fee6ada4841",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "bootstrapVersion": "2.24.0",
+        "runtimeAPIVersion": 2
+      },
+      "p": 10,
+      "id": "1382f84ebf02e1be7b31c5473a6126379138a64b75aef1820c10e679c5065bfd",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 957054,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:08:02.557Z",
+      "a": "512455082512",
+      "oid": "49ef0db4e79aa2e3159b6546f246e071d771ba544e5113ff28ed0fff7c75f9ea",
+      "im": "stream",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "geocode-city",
+      "d": "49c9fcdf6ffb038e145ec3b0784b51780973d53c7ba327a501dd630ca5a4125e",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "7fa2721024b77fd99159ca62e599948eeede5aa413267e0f1bbd94a39b50806b",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 278566,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:08:04.679Z",
+      "a": "962604107123",
+      "oid": "d2a6b31ed266c5fd6952f515ab24852f69b84828ff373c8c5cee6640c39431c1",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "resync-broken-accounts",
+      "d": "fb45da78781fe61a2e947ba4c6b1c8d97224d99f63a53257c75e30750f03b5b1",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "runtimeAPIVersion": 1
+      },
+      "p": 10,
+      "id": "95e4022dee154dbd007227cab4bfe1ba9da79a150f2b90061a101dbc2ca80b83",
+      "rg": "us-east-1",
+      "m": 1024,
+      "s": 549105,
+      "r": "nodejs24.x",
+      "c": "2026-10-17T08:08:04.753Z",
+      "a": "867666854053",
+      "oid": "04230f018cd92bc5b5ee543a000255b81a333e16c896eed54957de93fbd2914b",
+      "obl": "netlify-observability-extension",
+      "oblv": 32
+    },
+    {
+      "n": "send-account-email",
+      "d": "9cba0717263dbf1b68c7a3cf70ef7f57e6a8783c689319de4345664dc5ea876b",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "bootstrapVersion": "2.24.0",
+        "runtimeAPIVersion": 2
+      },
+      "p": 10,
+      "id": "2d118bed345ea371465cb7189a31e7fa07d0198fef29460cbab54e3d1273ba0a",
+      "a": "089772552642",
+      "c": "2026-10-29T07:06:09.360Z",
+      "im": "stream",
+      "m": 1024,
+      "obl": "netlify-observability-extension",
+      "oblv": 32,
+      "oid": "a0674d92d0836cffa87607940d569b665154972924bfae7ff3886784ffba3038",
+      "r": "nodejs24.x",
+      "rg": "us-east-1",
+      "s": 337827
+    },
+    {
+      "n": "send-lifecycle-emails",
+      "d": "794dc030ca8e808f760e7bf51fe9304a7ca5205df408c819e4f62a7406186718",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "bootstrapVersion": "2.24.0",
+        "runtimeAPIVersion": 2
+      },
+      "p": 10,
+      "id": "026412edcd8977ee79a11a10ae081a1369407b94f40f0a859e3fbc3243afb9b7",
+      "a": "517001624662",
+      "c": "2026-10-29T07:06:12.687Z",
+      "im": "stream",
+      "m": 1024,
+      "obl": "netlify-observability-extension",
+      "oblv": 32,
+      "oid": "4d5c03aaf8ee239397caf1dc679e039bcfd19fc738dabfa677ff6eaf1b6185f1",
+      "r": "nodejs24.x",
+      "rg": "us-east-1",
+      "s": 626830
+    },
+    {
+      "n": "send-upsell-emails",
+      "d": "f21bd088de65d48d0b466605402b18b48530fa22f495a839a815597c0e2ed085",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "bootstrapVersion": "2.24.0",
+        "runtimeAPIVersion": 2
+      },
+      "p": 10,
+      "id": "3f4650e6351697ea7279198e62db0a5614be919eeafbebe88652fa5a3bdb555e",
+      "a": "796555058691",
+      "c": "2026-10-29T07:06:15.788Z",
+      "im": "stream",
+      "m": 1024,
+      "obl": "netlify-observability-extension",
+      "oblv": 32,
+      "oid": "f139ba0101541625380a02ebc6060e4e278262ddfc7a3b5f2c7dfb00716187a2",
+      "r": "nodejs24.x",
+      "rg": "us-east-1",
+      "s": 337791
+    },
+    {
+      "n": "stripe-webhook",
+      "d": "ef7bfe70ecf9ad674f5130ec68107689e7606c8e3283a657863e8bba415d6324",
+      "dn": null,
+      "g": null,
+      "bd": {
+        "bootstrapVersion": "2.24.0",
+        "runtimeAPIVersion": 2
+      },
+      "p": 10,
+      "id": "e4dd146d83033793f916ee6b18435bf8a847977a902abf2636d8b4d5cd314fa5",
+      "a": "719837505512",
+      "c": "2026-10-29T07:06:21.368Z",
+      "im": "stream",
+      "m": 1024,
+      "obl": "netlify-observability-extension",
+      "oblv": 32,
+      "oid": "492bc42f004bae6c744ac566fdb3d08d9c1de46e5a2431428447e6892f47538a",
+      "r": "nodejs24.x",
+      "rg": "us-east-1",
+      "s": 937389
+    }
+  ],
+  "function_schedules": [
+    {
+      "name": "crm-send-scheduled-campaigns",
+      "cron": "* * * * *"
+    },
+    {
+      "name": "expire-transformation",
+      "cron": "5 * * * *"
+    },
+    {
+      "name": "send-lifecycle-emails",
+      "cron": "0 8 * * *"
+    }
+  ],
+  "files_not_retrieved": [
+    {
+      "path": "/netlify.toml",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "/_headers",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "note": "This archive contains every static file served by the live Netlify deployment. Netlify's deployed serverless function source is not exposed in the static file manifest."
+}

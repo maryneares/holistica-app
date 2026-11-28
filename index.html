@@ -1234,6 +1234,45 @@ body.rp-open.rp-fullscreen .bnav{display:none !important;}
 .al-screen .al-long-msg{color:rgba(255,255,255,.94)}
 .al-screen .al-retry{background:#fff;color:#5B3E8E;box-shadow:0 8px 22px rgba(40,20,80,.25)}
 @media (prefers-reduced-motion:reduce){.al-blob,.al-screen .al-lotus-zone,.al-screen .al-lotus-image,.al-halo,.al-arc,.al-arc span,.al-bar,.al-bar i{animation:none!important}.al-arc span{opacity:1}.al-bar i{width:100%;opacity:.6}}
+/* Boutons retour (28/11/2026) : toujours sous la barre d'état du téléphone, avec un léger espace. */
+.vd-back:not([style*="position:static"]):not([style*="position:relative"]){top:calc(var(--app-safe-top) + 18px)!important}
+.vdetail .vd-back{top:calc(var(--app-safe-top) + 12px)!important}
+.vdetail{padding-top:calc(var(--app-safe-top) + 66px)}
+.diet-back-btn{margin-top:calc(var(--app-safe-top) + 18px)!important}
+#dietPlan .diet-back-btn{margin-top:0!important;padding-top:calc(var(--app-safe-top) + 16px)!important}
+.hwm-prep{padding-top:calc(var(--app-safe-top) + 8px)!important}
+.hwm-prep .hwm-back{position:sticky;top:calc(var(--app-safe-top) + 8px);z-index:5;margin:8px 16px 12px!important;box-shadow:0 6px 18px rgba(60,35,110,.16)}
+.hc-dialog{padding-top:calc(var(--app-safe-top) + 6px)!important}
+.hc-dialog .hc-back{position:sticky;top:calc(var(--app-safe-top) + 8px);z-index:5;box-shadow:0 6px 18px rgba(60,35,110,.14)}
+.hc-overlay{padding-top:calc(var(--app-safe-top) + 8px)!important}
+.hqh-app-overlay .hqh-shell{padding-top:calc(var(--app-safe-top) + 8px)!important}
+@media (orientation:landscape) and (max-height:520px){.vdetail.open{padding-top:0}.vdetail.open .vd-back{top:12px!important}}
+/* Diététique (28/11/2026) : l'essentiel d'abord, outils en une rangée, infos détaillées en bas. */
+#dietPlan>#dietHomeHeader{order:0}
+#dietPlan>#dietBackBtn{order:1}
+#dietPlan>#dietRhythmHome{order:2}
+#dietPlan>#dietTabsBar{order:3}
+#dietPlan>#dietMonthHome{order:4}
+#dietPlan>#dietApplyGuide{order:5}
+#dietPlan>#dietHomeGuide{order:6}
+#dietPlan>#dietScroll{order:7}
+#dietRhythmHome{padding-top:6px}
+#dietRhythmHome>#holisticaWeekMenu{order:0}
+#dietRhythmHome>#nutritionDailyGuidance{order:1;margin-top:4px}
+#dietPlan .diet-tabs{grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 20px 6px}
+#dietPlan .diet-tabs::before{content:'Mes outils nutrition';grid-column:1/-1;font:700 11px/1.2 'League Spartan',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-m);margin:6px 2px 2px}
+#dietPlan .diet-tab{min-height:0;padding:12px 4px 10px;border-radius:16px;gap:6px;font-size:0;line-height:1.2;box-shadow:0 6px 16px rgba(91,62,142,.07)}
+#dietPlan .diet-tab.active{background:white;color:var(--ink-m);border-color:var(--border)}
+#dietPlan .diet-tab .diet-tab-ic{width:22px;height:22px;color:var(--purple-m)}
+#dietPlan .diet-tab>span:last-child{font-size:0}
+#dietPlan .diet-tab>span:last-child::after{font-size:12px;font-weight:700;color:var(--ink)}
+#dietPlan .diet-tab[data-tab="Plan"]>span:last-child::after{content:'Mon plan'}
+#dietPlan .diet-tab[data-tab="Journal"]>span:last-child::after{content:'Journal'}
+#dietPlan .diet-tab[data-tab="Season"]>span:last-child::after{content:'Saison'}
+#dietPlan .diet-tab[data-tab="Tips"]>span:last-child::after{content:'Conseils'}
+#dietPlan>#dietMonthHome::before{content:'Pour aller plus loin';display:block;padding:18px 22px 4px;font:700 11px/1.2 'League Spartan',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-m)}
+#dietPlan>#dietMonthHome:empty::before{display:none}
+#dietPlan>#dietApplyGuide{margin-top:6px}
 </style>
 </head>
 <body>
@@ -9636,7 +9675,10 @@ window.hcMoveExamCorrection=delta=>{const next=hcCorrectionPage+delta;if(next>=0
 <link rel="stylesheet" href="holistica-daily-choice.css?v=20261027-entry-feedback"><script src="holistica-daily-choice.js?v=20261027-entry-feedback"></script>
 <link rel="stylesheet" href="holistica-real-progress.css?v=20261027-entry-feedback"><script src="holistica-real-progress.js?v=20261027-entry-feedback"></script>
 <link rel="stylesheet" href="holistica-useful.css"><script src="holistica-useful-core.js"></script><script src="holistica-useful.js?v=20261127-favoris"></script>
-<link rel="stylesheet" href="holistica-client-experience.css"><script src="holistica-client-experience.js"></script><link rel="stylesheet" href="holistica-pathways.css"><script src="holistica-quality-core.js"></script><script src="holistica-pathways.js"></script><link rel="stylesheet" href="holistica-quality.css"><script src="holistica-quality.js"></script><link rel="stylesheet" href="holistica-continuity.css"><script src="holistica-continuity-core.js"></script><script src="holistica-continuity.js"></script><link rel="stylesheet" href="holistica-nutrition-guidance.css"><script src="holistica-nutrition-guidance.js"></script><link rel="stylesheet" href="holistica-weekly-meal.css"><script src="holistica-weekly-meal.js"></script><script src="holistica-care-memory.js"></script><link rel="stylesheet" href="holistica-day.css"><script src="holistica-day.js"></script><link rel="stylesheet" href="holistica-daylog.css"><script src="holistica-daylog.js"></script><link rel="stylesheet" href="holistica-retention.css"><script src="holistica-retention-core.js"></script><script src="holistica-retention.js?v=20261118-sport-violet"></script><link rel="stylesheet" href="holistica-week-menu.css"><script src="holistica-week-menu-core.js"></script><script src="holistica-meals-simple.js"></script><script src="holistica-week-menu.js"></script><link rel="stylesheet" href="holistica-nutrition-month.css"><script src="holistica-nutrition-month.js"></script><link rel="stylesheet" href="holistica-home-flow.css"><script src="holistica-home-flow.js"></script><link rel="stylesheet" href="holistica-challenges.css"><script src="holistica-challenges.js"></script><link rel="stylesheet" href="holistica-sport.css?v=20261127-retouches">
-<link rel="stylesheet" href="holistica-seances-hub.css?v=20261127-hub"><script src="holistica-sport-catalog.js?v=20261118-sport-violet"></script><script src="holistica-sport-core.js?v=20261118-sport-violet"></script><script src="holistica-sport-music.js?v=20261118-sport-violet"></script><script src="holistica-sport.js?v=20261127-retouches"></script>
-<script src="holistica-seances-hub.js?v=20261127-hub"></script></body>
+<link rel="stylesheet" href="holistica-client-experience.css"><script src="holistica-client-experience.js"></script><link rel="stylesheet" href="holistica-pathways.css"><script src="holistica-quality-core.js"></script><script src="holistica-pathways.js"></script><link rel="stylesheet" href="holistica-quality.css"><script src="holistica-quality.js"></script><link rel="stylesheet" href="holistica-continuity.css"><script src="holistica-continuity-core.js"></script><script src="holistica-continuity.js"></script><link rel="stylesheet" href="holistica-nutrition-guidance.css"><script src="holistica-nutrition-guidance.js"></script><link rel="stylesheet" href="holistica-weekly-meal.css"><script src="holistica-weekly-meal.js"></script><script src="holistica-care-memory.js"></script><link rel="stylesheet" href="holistica-day.css"><script src="holistica-day.js"></script><link rel="stylesheet" href="holistica-daylog.css"><script src="holistica-daylog.js"></script><link rel="stylesheet" href="holistica-retention.css"><script src="holistica-retention-core.js"></script><script src="holistica-retention.js?v=20261118-sport-violet"></script><link rel="stylesheet" href="holistica-week-menu.css"><script src="holistica-week-menu-core.js"></script><script src="holistica-meals-simple.js"></script><script src="holistica-week-menu.js"></script><link rel="stylesheet" href="holistica-nutrition-month.css"><script src="holistica-nutrition-month.js"></script><link rel="stylesheet" href="holistica-home-flow.css"><script src="holistica-home-flow.js"></script><link rel="stylesheet" href="holistica-challenges.css?v=20261128-defis"><script src="holistica-challenges.js?v=20261128-defis"></script><link rel="stylesheet" href="holistica-sport.css?v=20261128-lecteur">
+<link rel="stylesheet" href="holistica-seances-hub.css?v=20261127-hub">
+<link rel="stylesheet" href="holistica-daily-routine.css?v=20261128-routine"><script src="holistica-sport-catalog.js?v=20261118-sport-violet"></script><script src="holistica-sport-core.js?v=20261118-sport-violet"></script><script src="holistica-sport-music.js?v=20261118-sport-violet"></script><script src="holistica-sport.js?v=20261128-lecteur"></script>
+<script src="holistica-seances-hub.js?v=20261127-hub"></script>
+<script src="holistica-daily-routine.js?v=20261128-routine"></script>
+<script src="holistica-home-settle.js?v=20261128-fluide"></script></body>
 </html>

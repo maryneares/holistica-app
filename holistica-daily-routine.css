@@ -1,0 +1,24 @@
+/* Ma routine du jour (28/11/2026) */
+.hdr-card{margin:20px 0 4px;padding:20px 18px 16px;border-radius:24px;background:linear-gradient(150deg,#fff 0%,#f6f1ff 55%,#fbeff4 100%);border:1px solid #e4d8f3;box-shadow:0 10px 26px rgba(91,62,142,.08);font-family:'League Spartan',sans-serif;color:var(--ink,#2f2540)}
+.hdr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+.hdr-kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7C5FBD}
+.hdr-head h3{margin:6px 0 4px;font-size:19px;line-height:1.25;font-weight:800;color:#3d2f5a}
+.hdr-head small{display:block;font-size:12.5px;color:#8b7aa3}
+.hdr-ring{flex-shrink:0;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#7C5FBD calc(var(--p)*360deg),#ece4f8 0);transition:background .4s ease}
+.hdr-ring span{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;color:#5B3E8E}
+.hdr-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hdr-list label{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:#fff;border:1px solid #ece4f6;cursor:pointer;transition:background .25s,border-color .25s,opacity .25s}
+.hdr-list input{position:absolute;opacity:0;pointer-events:none}
+.hdr-box{flex-shrink:0;width:24px;height:24px;margin-top:1px;border-radius:8px;border:2px solid #c9b6e6;background:#fff;display:grid;place-items:center;transition:all .25s}
+.hdr-box::after{content:'';width:11px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) scale(0);margin-top:-3px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.hdr-text{font-size:14px;line-height:1.5;color:#54476a}
+.hdr-text strong{display:block;font-size:14.5px;font-weight:700;color:#3d2f5a;margin-bottom:2px}
+.hdr-done label{background:#f7f2ff;border-color:#dccdf2}
+.hdr-done .hdr-box{background:linear-gradient(140deg,#7C5FBD,#C98FB0);border-color:transparent}
+.hdr-done .hdr-box::after{transform:rotate(-45deg) scale(1)}
+.hdr-done .hdr-text{opacity:.7}
+.hdr-done .hdr-text strong{text-decoration:line-through;text-decoration-color:#b49ad8}
+.hdr-list input:focus-visible+.hdr-box{outline:3px solid #cba3c3;outline-offset:2px}
+.hdr-note{margin:12px 2px 0;font-size:12.5px;line-height:1.5;color:#8b7aa3}
+#dayLogSummary .hdr-card+.hr-community{margin-top:18px}
+@media (prefers-reduced-motion:reduce){.hdr-ring,.hdr-list label,.hdr-box,.hdr-box::after{transition:none}}

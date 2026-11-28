@@ -75,3 +75,12 @@
 .routine-player.open.rp-intro-mode{z-index:760}
 .routine-player:not(.rp-intro-mode) .rp-progress{margin-top:50px}
 .routine-player:not(.rp-intro-mode) .rp-title{top:calc(env(safe-area-inset-top) + 82px)}
+/* Lecteur sport (28/11/2026) : chrono centré au-dessus des boutons, icônes lecture/pause. */
+.hspt-overlay{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px)!important}
+.hspt-overlay .hspt-time{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%);width:66px!important;height:66px!important;min-height:66px;font-size:27px!important;z-index:3}
+.hspt-overlay .hspt-time small{font-size:7.5px}
+.hspt-arrows [data-pause]{width:54px!important;height:54px!important;font-size:0!important;color:transparent!important;position:relative;background:linear-gradient(140deg,#7C5FBD,#5B3E8E)!important;box-shadow:0 8px 20px rgba(60,35,110,.35)}
+.hspt-arrows [data-pause]::before{content:'';position:absolute;inset:0;margin:auto;width:22px;height:22px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Crect x='6' y='4.5' width='4' height='15' rx='1.4'/%3E%3Crect x='14' y='4.5' width='4' height='15' rx='1.4'/%3E%3C/svg%3E")}
+.hspt-arrows [data-pause][aria-label="Reprendre"]::before{left:3px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 4.8v14.4c0 .9 1 1.4 1.7.9l10.6-7.2a1.1 1.1 0 0 0 0-1.8L8.7 3.9C8 3.4 7 3.9 7 4.8z'/%3E%3C/svg%3E")}
+.hspt-arrows [data-pause][aria-label="Chargement de la vidéo"]::before{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;background:none;animation:hsptSpin .8s linear infinite}
+@keyframes hsptSpin{to{transform:rotate(360deg)}}

@@ -22,3 +22,7 @@
 .hdr-note{margin:12px 2px 0;font-size:12.5px;line-height:1.5;color:#8b7aa3}
 #dayLogSummary .hdr-card+.hr-community{margin-top:18px}
 @media (prefers-reduced-motion:reduce){.hdr-ring,.hdr-list label,.hdr-box,.hdr-box::after{transition:none}}
+/* Dans la carte « Mon bilan » : pas de double encadré, plus de place pour le texte. */
+#dayLogSummary .hdr-card{margin:18px 0 0;padding:16px 0 0;border:0;border-top:1px solid #dfd3ef;border-radius:0;background:none;box-shadow:none}
+#dayLogSummary .hdr-list label{padding:11px 10px;gap:10px}
+#dayLogSummary .hdr-text{font-size:13.5px;line-height:1.45}

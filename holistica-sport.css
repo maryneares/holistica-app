@@ -84,3 +84,8 @@
 .hspt-arrows [data-pause][aria-label="Reprendre"]::before{left:3px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 4.8v14.4c0 .9 1 1.4 1.7.9l10.6-7.2a1.1 1.1 0 0 0 0-1.8L8.7 3.9C8 3.4 7 3.9 7 4.8z'/%3E%3C/svg%3E")}
 .hspt-arrows [data-pause][aria-label="Chargement de la vidéo"]::before{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;background:none;animation:hsptSpin .8s linear infinite}
 @keyframes hsptSpin{to{transform:rotate(360deg)}}
+
+/* 04/12/2026 : le titre (mouvement ou « Récupération ») se place dans la bande blanche du haut,
+   entre le bouton son et le bouton fermer, au-dessus de la ligne de progression — jamais sur la vidéo. */
+.hspt-live-top{align-items:center;min-height:56px}
+.hspt-live-top h2,.hspt-rest .hspt-live-top h2{margin:0!important;align-self:center;font-size:16.5px!important;line-height:1.2!important;color:#5b3e8e;-webkit-text-fill-color:#5b3e8e;background:none;text-shadow:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}

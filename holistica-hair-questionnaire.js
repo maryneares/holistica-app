@@ -374,7 +374,7 @@ function ratioChart(r){
 }
 function recipeCard(r,open=false){
  const tag=r.flat?'article':'details',head=r.flat?'header':'summary';
- return '<'+tag+' class="hp-recipe" '+(!r.flat&&open?'open':'')+'><'+head+' class="hp-recipe-heading">'+e(r.title)+'<span>'+e(r.duration)+' · '+e(r.zone)+'</span></'+head+'>'+photo(r.image||'conditioner',r.title)+(r.why?'<p>'+e(r.why)+'</p>':'')+(r.choices?'<h4>Au choix, selon tes tolérances</h4>'+namedList(r.choices,r.image==='powder'?'powder':r.id==='clay-kaolin'?'clay':'oil'):'')+(r.frequency&&!r.hideFrequency?'<p class="hp-frequency">'+e(r.frequency)+'</p>':'')+(r.essentialOptions?.length?'<div class="hp-essential-options"><h4>Huiles essentielles</h4>'+essentialList(r.essentialOptions)+'</div>':'')+'<h4>Mon mélange</h4><div class="hp-recipe-mix"><ul>'+r.ingredients.map(x=>'<li class="hp-ingredient-row">'+thumb(/poudre/i.test(x.name)?'powder':/huile/i.test(x.name)?'oil':/kaolin|argile/i.test(x.name)?'clay':'scrub')+'<span>'+(r.hideQuantities?'':('<strong>'+e(x.quantity)+'</strong> · '))+e(x.name)+'</span></li>').join('')+'</ul>'+ratioChart(r)+'</div><h4>Comment faire</h4><ol>'+r.steps.map(x=>'<li>'+e(x)+'</li>').join('')+'</ol>'+(r.caution?'<p class="hp-recipe-caution">'+e(r.caution)+'</p>':'')+'</'+tag+'>';
+ return '<'+tag+' class="hp-recipe" '+(!r.flat&&open?'open':'')+'><'+head+' class="hp-recipe-heading">'+e(r.title)+'<span>'+e(r.duration)+' · '+e(r.zone)+'</span></'+head+'>'+photo(r.image||'conditioner',r.title)+(r.why?'<p>'+e(r.why)+'</p>':'')+(r.choices?'<h4>Les ingrédients choisis pour toi</h4>'+namedList(r.choices,r.image==='powder'?'powder':/clay/.test(r.id)?'clay':'oil'):'')+(r.frequency&&!r.hideFrequency?'<p class="hp-frequency">'+e(r.frequency)+'</p>':'')+(r.essentialOptions?.length?'<div class="hp-essential-options"><h4>Huiles essentielles</h4>'+essentialList(r.essentialOptions)+'</div>':'')+'<h4>Mon mélange</h4><div class="hp-recipe-mix"><ul>'+r.ingredients.map(x=>'<li class="hp-ingredient-row">'+thumb(/poudre/i.test(x.name)?'powder':/huile/i.test(x.name)?'oil':/kaolin|argile|rhassoul/i.test(x.name)?'clay':'scrub')+'<span>'+(r.hideQuantities?'':('<strong>'+e(x.quantity)+'</strong> · '))+e(x.name)+'</span></li>').join('')+'</ul>'+ratioChart(r)+'</div><h4>Comment faire</h4><ol>'+r.steps.map(x=>'<li>'+e(x)+'</li>').join('')+'</ol>'+(r.caution?'<p class="hp-recipe-caution">'+e(r.caution)+'</p>':'')+'</'+tag+'>';
 }
 function careSection(s,i){
  if(g.HolisticaCareAccess?.isFree()&&['oils','powders'].includes(s.id))return g.HolisticaCareAccess.locked(s.id==='oils'?'Mes huiles':'Mon masque de poudres ayurvédiques');
@@ -393,14 +393,14 @@ function render(a,month,demo){
  '<header class="hp-title-card"><div class="hqh-part">Tes cheveux · '+e(p.season)+'</div><h2>Ton protocole<br><em>au fil des mois</em><span class="hp-title-month">'+e(p.month)+'</span></h2></header>'+
  '<div class="hp-profile">'+profilePhoto(p.profile)+'<div class="hp-profile-copy"><strong>'+e(p.profile.texture)+'</strong><p class="hp-profile-goal">'+e(p.preferences.goal)+'</p><span>'+e(p.profile.scalp)+' · '+e(p.profile.color)+'</span><small>Racines et longueurs ont chacune leurs besoins.</small></div></div>'+
  p.alerts.map(x=>'<div class="hqh-warning">'+e(x)+'</div>').join('')+
- '<h3>Mes <em>recommandations</em></h3><p class="hqh-note">Des repères de départ, pas une liste de soins à cumuler. Le confort de tes racines reste prioritaire.</p><div class="hp-recommendations">'+p.recommendations.map(x=>'<article>'+thumb(({oil:'oil',powder:'powder',clay:'clay',scrub:'scrub'})[x.id]||'scrub')+'<small>'+e(x.label)+'</small><strong>'+e(x.value)+'</strong><p>'+e(x.detail)+'</p></article>').join('')+'</div>'+
+ '<h3>Mes <em>recommandations</em></h3><p class="hqh-note">Ton programme de soins naturels, choisi pour ta texture et ton cuir chevelu. Le détail de chaque soin est plus bas, et ton planning semaine par semaine juste après.</p><div class="hp-recommendations">'+p.recommendations.map(x=>'<article>'+thumb(({oil:'oil',powder:'powder',clay:'clay',scrub:'scrub'})[x.id]||'scrub')+'<small>'+e(x.label)+'</small><strong>'+e(x.value)+'</strong><p>'+e(x.detail)+'</p></article>').join('')+'</div>'+
  '<div class="hp-direction"><h3>'+e(p.goalFocus.title)+'</h3><p>'+e(p.goalFocus.meaning)+'</p></div>'+
  '<h3>Ma routine <em>dans l’ordre</em></h3>'+
  '<details class="hp-care-section" open><summary><span class="hp-care-number">1</span><span>Mon lavage</span></summary><div class="hp-care-body">'+photo('wash','Shampoing doux et rinçage')+'<p>'+e(p.steps[1].text)+'</p><p>'+e(p.steps[2].text)+'</p><p>'+e(p.steps[1].frequency)+'</p></div></details>'+
  selectedCare.map((x,i)=>careSection(x,i+1)).join('')+
  '<details class="hp-care-section" id="hp-care-daily"><summary><span class="hp-care-number">'+dailyNumber+'</span><span>Mon entretien au quotidien</span></summary><div class="hp-care-body">'+photo('detangle','Peigne à dents larges et soin démêlant')+p.dailyCare.map(x=>'<h4>'+e(x.title)+'</h4><p>'+e(x.text)+'</p>').join('')+tips.map(x=>'<h4>'+e(x.title)+'</h4><p>'+e(x.text)+'</p>').join('')+'</div></details>'+
  (recommendedSupplements.length?'<details class="hp-care-section"><summary><span class="hp-care-number">'+suppNumber+'</span><span>Compléments conseillés</span></summary><div class="hp-care-body">'+recommendedSupplements.map(x=>'<h4>'+e(x.title)+'</h4><p>'+e(x.text)+'</p>').join('')+'<p>Fais valider le produit, la dose et les cumuls avec le professionnel qui suit ta carence. Signale tes traitements et compléments en cours.</p></div></details>':'')+
- '<h3 class="hp-follow-title">Mon fil conducteur <em>ce mois-ci</em></h3><div class="hp-weeks">'+p.schedule.map(x=>'<article><small>SEMAINE '+x.week+'</small><h4>'+e(x.title)+'</h4><p>'+e(x.text)+'</p></article>').join('')+'</div>'+
+ '<h3 class="hp-follow-title">Mon programme <em>semaine par semaine</em></h3><p class="hqh-note hp-weeks-intro">Suis simplement la semaine en cours : elle est mise en avant.</p><div class="hp-weeks">'+p.schedule.map(x=>'<article'+(x.current?' class="is-current"':'')+'><small>SEMAINE '+x.week+(x.current?' · CETTE SEMAINE':'')+'</small><h4>'+e(x.title)+'</h4><p>'+e(x.text)+'</p>'+(x.tasks?'<ul class="hp-week-tasks">'+x.tasks.map(t=>'<li>'+e(t)+'</li>').join('')+'</ul>':'')+'</article>').join('')+'</div>'+
  '<section class="hp-progress-photos"><h3>Mes photos <em>d’évolution</em></h3><p>Prends tes photos dans les mêmes conditions chaque mois.</p><div class="hp-photo-inputs">'+['Vue de face','Vue de haut','Vue de dos'].map((label,i)=>'<label><strong>'+label+'</strong><input type="file" accept="image/*" data-hair-photo="'+i+'"><img hidden alt="'+label+' : suivi de mes cheveux"><span role="status"></span></label>').join('')+'</div><small>Dans cet aperçu, les photos restent dans cette page : elles ne sont pas enregistrées dans ton compte.</small></section>'+
  (g.HolisticaCareAccess?.isFree()?g.HolisticaCareAccess.invitation():'')+'<h3>Un rendez-vous <em>chaque mois</em></h3><div class="hp-locked-months">'+E.MONTHS.map((m,i)=>'<button type="button" data-month="'+i+'" '+(g.HolisticaCareAccess?.isFree()&&i!==month?'disabled':'')+' class="hp-month-lock '+(i===month?'is-current':'')+'"><span aria-hidden="true">'+(i===month?'✦':'○')+'</span><strong>'+e(m)+'</strong><small>'+(i===month?'Ton soin du mois':'Tes repères de saison')+'</small></button>').join('')+'</div><section class="hp-nutrition-reminder"><h3>La beauté vient aussi <em>de l’intérieur</em></h3><p>Associe tes soins à une alimentation variée et équilibrée. Retrouve ton plan alimentaire sur mesure, adapté à ton profil ayurvédique, pour accompagner tes habitudes au quotidien et contribuer à la beauté de tes cheveux et à la souplesse de ta peau.</p></section>';
 }
@@ -467,3 +467,119 @@ function entry(){const body=document.getElementById('naturoBody');if(!body||docu
 if(typeof window.renderNaturo==='function'){const prior=window.renderNaturo;window.renderNaturo=function(){const r=prior.apply(this,arguments);entry();return r;};}
 window.openHolisticaHairQuestionnaire=open;entry();
 })();
+
+/* ═══ Programme de soins naturels cheveux (01/12/2026, demande de Maryne) ═══
+   Chaque profil reçoit toujours : huiles adaptées à sa texture, masque de poudres ayurvédiques,
+   argile détox du cuir chevelu, masque hydratant et un programme clair semaine par semaine.
+   Les allergies déclarées (fruits à coque, coco…) remplacent seulement l’ingrédient concerné.
+   Aucun avis médical n’est affiché dans le protocole. */
+(function(g){
+'use strict';
+const de=x=>(/^[aeiouyâàéèêîôûh]/i.test(String(x))?'d’':'de ')+x;
+const P=g.HolisticaHairProtocol;if(!P||P.__soinsPlan)return;
+const L=(a,id)=>Array.isArray(a[id])?a[id]:a[id]?[a[id]]:[];
+const H=(a,id,rx)=>L(a,id).some(v=>rx.test(String(v)));
+const OIL={
+ 'Jojoba':'Équilibre le sébum · Légèreté · Brillance','Pépins de raisin':'Très légère · Brillance · Douceur','Camélia':'Légèreté · Brillance · Démêlage',
+ 'Argan':'Nutrition · Brillance · Anti-frisottis','Macadamia':'Souplesse · Douceur · Boucles définies','Avocat':'Nutrition intense · Souplesse · Réparation',
+ 'Coco':'Gainage · Anti-casse · Brillance','Ricin':'Fortifie · Gainage · Densité des pointes','Amande douce':'Douceur · Confort du cuir chevelu','Sésame':'Huile ayurvédique · Réchauffe · Massage',
+ 'Nigelle':'Apaise · Purifie · Cuir chevelu','Tournesol':'Légère · Douceur · Nutrition','Brocoli':'Brillance · Effet silicone naturel · Légèreté'};
+function oilsFor(tex,fine,a){
+ const nuts=H(a,83,/fruits à coque/i),coco=H(a,83,/coco/i),sesame=H(a,83,/sésame/i);
+ let list=fine?['Jojoba','Pépins de raisin','Camélia']:/Lisse/.test(tex)?['Argan','Camélia','Jojoba']:/Ondulé/.test(tex)?['Argan','Macadamia','Jojoba']:/Bouclé/.test(tex)?['Avocat','Macadamia','Coco']:['Coco','Avocat','Ricin'];
+ list=list.map(x=>(nuts&&/Argan|Macadamia|Amande/.test(x))?(fine?'Tournesol':'Brocoli'):(coco&&x==='Coco')?'Avocat':x);
+ if(sesame)list=list.filter(x=>x!=='Sésame');
+ return [...new Set(list)];
+}
+function scalpOil(scalp,a){
+ const nuts=H(a,83,/fruits à coque/i),sesame=H(a,83,/sésame/i);
+ if(/Gras|Mixte|Transpirant|Pellicules grasses/.test(scalp))return {name:'Jojoba',why:'Elle ressemble au sébum : elle aide les racines grasses à se rééquilibrer.'};
+ if(/Pellicules|Sensible|Réactif|inflammatoire/.test(scalp))return {name:'Nigelle',why:'Diluée dans du jojoba, elle apaise et purifie le cuir chevelu.',mix:'Jojoba'};
+ if(/Sec/.test(scalp))return nuts?{name:'Jojoba',why:'Elle assouplit le cuir chevelu sec sans le graisser.'}:{name:'Amande douce',why:'Elle nourrit et assouplit le cuir chevelu sec.'};
+ return sesame?{name:'Jojoba',why:'Légère, elle convient au massage de tous les cuirs chevelus.'}:{name:'Sésame',why:'L’huile du massage ayurvédique : elle réchauffe et détend le cuir chevelu.'};
+}
+function powdersFor(n,a){
+ const light=n.bleached||n.colored||n.light||/blond|gris|blanc/i.test(n.color||'');
+ if(light)return {names:['Cassia (henné neutre)','Guimauve','Aloe vera'],why:'Des poudres qui ne colorent pas : elles gainent, adoucissent et font briller sans changer ta couleur.'};
+ if(/Gras|Mixte|Pellicules grasses/.test(n.scalp||''))return {names:['Shikakai','Amla','Neem'],why:'Elles purifient les racines, resserrent les écailles et font briller.'};
+ if(/Bouclé|Boucles serrées|Crépus/.test(n.texture||''))return {names:['Guimauve','Bhringraj','Amla'],why:'Elles facilitent le démêlage, assouplissent et fortifient les boucles.'};
+ return {names:['Amla','Bhringraj','Brahmi'],why:'Le trio ayurvédique : il fortifie, fait briller et soutient la pousse.'};
+}
+function clayFor(scalp){
+ if(/Gras|Pellicules grasses|Transpirant/.test(scalp))return {name:'Argile verte',why:'La plus absorbante : elle purifie en profondeur les racines grasses.',pose:'10 minutes',every:'Toutes les 2 semaines'};
+ if(/Mixte/.test(scalp))return {name:'Rhassoul',why:'Elle lave et purifie en douceur, sans assécher les longueurs.',pose:'10 minutes',every:'1 fois par mois'};
+ if(/Sec|Sensible|Réactif|inflammatoire|Pellicules/.test(scalp))return {name:'Argile blanche (kaolin)',why:'La plus douce : elle purifie sans dessécher ni irriter.',pose:'5 à 10 minutes',every:'1 fois par mois'};
+ return {name:'Rhassoul',why:'Elle lave et purifie en douceur, sans assécher les longueurs.',pose:'10 minutes',every:'1 fois par mois'};
+}
+const SEASON={
+ Hiver:'Hiver : fais tiédir ton huile au bain-marie avant le bain d’huile, et protège tes longueurs du froid sous ton écharpe ou ton bonnet.',
+ Printemps:'Printemps : c’est la période de la chute saisonnière. Prolonge ton massage du cuir chevelu à 5 minutes et garde ton masque de poudres chaque mois.',
+ 'Été':'Été : avant la mer ou la piscine, mets quelques gouttes d’huile sur tes pointes, puis rince à l’eau douce après la baignade.',
+ Automne:'Automne : la chute saisonnière revient. Masse ton cuir chevelu à chaque lavage et fais ton masque de poudres sans en sauter un.'};
+function plan(p,a){
+ if(!p||p.status!=='ready')return p;
+ const n={...P.normalize(a),texture:p.profile.texture,scalp:p.profile.scalpKey,color:p.profile.color};
+ const tex=p.profile.texture||'',scalp=p.profile.scalpKey||'';
+ const fine=tex==='Lisse très fin'||H(a,4,/^très fins|^fins/i);
+ const curly=/Boucl|Crépus/.test(tex),long=H(a,6,/^longs|très longs/i),short=H(a,6,/^très courts|^courts,/i);
+ const oils=oilsFor(tex,fine,a),so=scalpOil(scalp,a),pw=powdersFor(n,a),cl=clayFor(scalp);
+ const qty=fine?'1 c. à café':short?'½ c. à café':curly||long?'1 à 2 c. à soupe':'2 c. à café';
+ const pose=fine?'30 minutes':curly?'1 heure (ou toute la nuit)':'45 minutes';
+ const powderQty=short?'1 c. à soupe':long||curly?'3 à 4 c. à soupe':'2 c. à soupe';
+ const oilRecipe={id:'oil-personal',flat:true,title:'Mon bain d’huile',why:'Les huiles choisies pour tes cheveux '+tex.toLowerCase()+'. Utilise le mélange ou une seule huile de la liste.',
+  choices:oils.map(x=>x+' : '+(OIL[x]||'Douceur · Brillance')),
+  ingredients:oils.slice(0,2).map((x,i)=>({name:'Huile '+de(x.toLowerCase()),quantity:i?'1 part':'2 parts'})),
+  ratios:oils.slice(0,2).map((x,i)=>({label:x,weight:i?1:2})),ratioCaption:'2 parts '+de(oils[0].toLowerCase())+' pour 1 part '+de((oils[1]||oils[0]).toLowerCase())+' · '+qty+' en tout',
+  steps:['Mélange '+qty+' d’huile au total dans un petit bol (en hiver, tiédis-le quelques secondes au bain-marie).','Sur cheveux secs, sépare en 4 mèches et applique du milieu des longueurs jusqu’aux pointes.','Masse 2 minutes ton cuir chevelu avec 5 gouttes d’huile '+de(so.name.toLowerCase())+(so.mix?' mélangées à 5 gouttes '+de(so.mix.toLowerCase()):'')+'.','Laisse poser '+pose+', cheveux attachés ou sous une serviette chaude.','Fais 2 shampoings doux pour bien rincer l’huile, puis ton après-shampoing sur les pointes.'],
+  hideQuantities:true,hideFrequency:false,frequency:fine?'Toutes les 2 semaines (semaines 1 et 3)':'1 fois par semaine, avant ton shampoing',duration:pose,zone:'Longueurs, pointes et cuir chevelu',image:'oil',caution:''};
+ const scalpRecipe={id:'scalp-oil',flat:true,title:'Mon massage du cuir chevelu',why:'Huile '+de(so.name.toLowerCase())+' : '+so.why,
+  ingredients:[{name:'Huile '+de(so.name.toLowerCase()),quantity:'5 gouttes'},...(so.mix?[{name:'Huile '+de(so.mix.toLowerCase()),quantity:'5 gouttes'}]:[])],
+  steps:['Avant ton shampoing, dépose les gouttes du bout des doigts sur la raie, à plusieurs endroits.','Masse en petits cercles avec la pulpe des doigts, du front vers la nuque, pendant 2 à 3 minutes.','Laisse 10 minutes puis fais ton shampoing.'],
+  hideQuantities:false,frequency:'À chaque lavage',duration:'2 à 3 min',zone:'Cuir chevelu',image:'oil',caution:''};
+ const powderRecipe={id:'powder-personal',flat:true,title:'Mon masque de poudres ayurvédiques',why:pw.why,
+  choices:pw.names.map(x=>x+' : '+({'Amla':'Brillance · Fortifie · Ayurvéda','Bhringraj':'Pousse · Densité · Ayurvéda','Brahmi':'Fortifie · Apaise · Ayurvéda','Shikakai':'Lave en douceur · Purifie · Brillance','Neem':'Purifie · Cuir chevelu net','Guimauve':'Démêlage · Douceur · Hydratation','Cassia (henné neutre)':'Gaine · Brillance · Sans couleur','Aloe vera':'Hydrate · Apaise · Souplesse'}[x]||'Douceur · Éclat')),
+  ingredients:[...pw.names.map(x=>({name:'Poudre '+de(x.toLowerCase().replace(' (henné neutre)','')),quantity:'1 part'})),{name:'Eau tiède ou infusion',quantity:'Pour une pâte de yaourt'},{name:'Huile '+de(oils[0].toLowerCase()),quantity:'1 c. à café'}],
+  ratios:pw.names.map(x=>({label:x.replace(' (henné neutre)',''),weight:1})),ratioCaption:'Parts égales de chaque poudre · '+powderQty+' en tout',
+  steps:['Dans un bol, mélange '+powderQty+' de poudres à parts égales.','Ajoute l’eau tiède petit à petit jusqu’à une pâte lisse comme un yaourt, puis 1 c. à café d’huile '+de(oils[0].toLowerCase())+'.','Sur cheveux propres et humides, applique mèche par mèche, des racines aux pointes.','Couvre d’une charlotte ou d’une serviette et laisse poser 20 à 30 minutes, sans laisser sécher.','Rince abondamment à l’eau tiède, puis mets ton après-shampoing sur les longueurs.'],
+  hideQuantities:true,frequency:'2 fois par mois (semaines 2 et 4)',duration:'20 à 30 min',zone:'Racines et longueurs',image:'powder',caution:''};
+ const maskRecipe={id:'aloe-mask',flat:true,title:'Mon masque hydratant',why:'Pour hydrater et faire briller tes longueurs entre deux masques de poudres.',
+  ingredients:[{name:'Gel d’aloe vera',quantity:'2 c. à soupe'},{name:'Huile '+de(oils[0].toLowerCase()),quantity:'1 c. à café'},...(H(a,83,/miel|ruche/i)?[]:[{name:'Miel',quantity:'1 c. à café'}])],
+  steps:['Mélange les ingrédients dans un bol.','Applique sur les longueurs humides, après ton shampoing.','Laisse poser 20 minutes, puis rince à l’eau tiède.'],
+  hideQuantities:false,frequency:'1 fois par mois (semaine 4)',duration:'20 min',zone:'Longueurs et pointes',image:'conditioner',caution:''};
+ const clayRecipe={id:'clay-detox',flat:true,title:'Ma détox à l’'+cl.name.toLowerCase().replace(/^argile /,'argile '),why:cl.why,
+  choices:[cl.name+' : '+({'Argile verte':'Purifie · Absorbe le sébum · Détox','Rhassoul':'Lave · Purifie · Volume','Argile blanche (kaolin)':'Douce · Purifie · Apaise'}[cl.name]||'Purifie · Détox')],
+  ingredients:[{name:cl.name,quantity:'2 à 3 c. à soupe'},{name:'Eau tiède ou hydrolat',quantity:'Pour une pâte souple'},{name:'Huile '+de(so.name.toLowerCase()),quantity:'3 gouttes'}],
+  steps:['Dans un bol en verre ou en bois (pas de métal), verse l’argile puis l’eau petit à petit jusqu’à une pâte souple.','Ajoute 3 gouttes d’huile '+de(so.name.toLowerCase())+' et mélange.','Sur cheveux mouillés, applique raie par raie sur le cuir chevelu uniquement.','Laisse poser '+cl.pose+' en gardant la pâte humide (vaporise un peu d’eau si besoin).','Rince longuement à l’eau tiède, puis fais un shampoing doux et ton après-shampoing sur les longueurs.'],
+  hideQuantities:false,frequency:cl.every+' (semaine 3)',duration:cl.pose,zone:'Cuir chevelu',image:'wash',caution:''};
+ p.alerts=[];
+ p.flags={...p.flags,oil:true,powder:true,clay:true};
+ p.careSections=[{id:'oils',title:'Mes huiles',enabled:true,description:'Les huiles adaptées à ta texture et à ton cuir chevelu.',recipes:[oilRecipe,scalpRecipe],notes:[]},
+  {id:'powders',title:'Mes masques',enabled:true,description:'Un masque de poudres ayurvédiques et un masque hydratant, en alternance.',recipes:[powderRecipe,maskRecipe],notes:[]},
+  {id:'clay',title:'Ma détox à l’argile',enabled:true,description:'Pour purifier ton cuir chevelu en profondeur.',recipes:[clayRecipe],notes:[]}];
+ p.recipes=[oilRecipe,powderRecipe,clayRecipe];
+ const wash=/Gras|Transpirant|Pellicules grasses/.test(scalp)?'2 à 3 fois par semaine':/Boucles serrées|Crépus/.test(tex)?'1 fois par semaine':'1 à 2 fois par semaine';
+ p.recommendations=[{id:'wash',label:'Lavages',value:wash,detail:'Avec un shampoing doux, en massant le cuir chevelu du bout des doigts.'},
+  {id:'oil',label:'Bain d’huile',value:fine?'Toutes les 2 semaines':'1 fois par semaine',detail:'Huiles : '+oils.join(', ')+'. Avant ton shampoing.'},
+  {id:'powder',label:'Masque de poudres',value:'2 fois par mois',detail:pw.names.join(', ')+'. Semaines 2 et 4.'},
+  {id:'clay',label:'Argile détox',value:cl.every,detail:cl.name+', sur le cuir chevelu. Semaine 3.'},
+  {id:'oil',label:'Massage du cuir chevelu',value:'À chaque lavage',detail:'2 à 3 minutes avec l’huile '+de(so.name.toLowerCase())+'.'}];
+ p.steps[1].frequency='Rythme conseillé : '+wash+'.';
+ p.steps[1].text='Un shampoing doux, sans sulfates si possible. Mousse sur le cuir chevelu en massant du bout des doigts, puis laisse la mousse glisser sur les longueurs sans frotter.';
+ p.naturalTips=[{title:'Le bon geste',text:'Rince toujours à l’eau tiède, puis termine par un filet d’eau fraîche pour la brillance. Sèche en pressant dans une serviette, sans frotter.'},{title:'Ta saison',text:SEASON[p.season]||SEASON.Hiver}];
+ p.dailyCare=(p.dailyCare||[]).map(x=>x.title==='Ton leave-in'?{...x,title:'Tes pointes',text:'Chaque matin, 1 à 2 gouttes d’huile '+de(oils[0].toLowerCase())+' entre les paumes, sur les pointes seulement.'}:x);
+ const day=Number(new Intl.DateTimeFormat('fr-FR',{day:'numeric',timeZone:'Europe/Paris'}).format(new Date()));
+ const current=Math.min(4,Math.ceil(day/7));
+ const oilTask='Bain d’huile ('+oils.slice(0,2).join(' + ')+') · '+pose+' avant ton shampoing';
+ const massage='À chaque lavage : massage du cuir chevelu, 2 à 3 min, huile '+de(so.name.toLowerCase());
+ p.schedule=[
+  {week:1,title:'Nourrir',text:'Tu prépares tes cheveux pour le mois.',tasks:[oilTask,massage,'Chaque matin : 1 à 2 gouttes d’huile sur les pointes']},
+  {week:2,title:'Fortifier',text:'Place au masque ayurvédique.',tasks:['Masque de poudres ('+pw.names.join(', ')+') · 20 à 30 min',...(fine?[]:[oilTask]),massage]},
+  {week:3,title:'Purifier',text:'Ta détox du cuir chevelu.',tasks:['Détox à l’'+cl.name.toLowerCase()+' sur le cuir chevelu · '+cl.pose,oilTask,massage]},
+  {week:4,title:'Sublimer',text:'Tu termines le mois en beauté.',tasks:['Masque de poudres · 20 à 30 min',...(fine?[]:[oilTask]),'Masque hydratant à l’aloe vera · 20 min','Tes 3 photos d’évolution (face, haut, dos)']}].map(w=>({...w,current:w.week===current}));
+ if(p.goalFocus){p.goalFocus={...p.goalFocus,meaning:'Ton programme du mois : un bain d’huile, un masque de poudres, une détox à l’argile et un massage du cuir chevelu, choisis pour tes cheveux '+tex.toLowerCase()+'. Suis simplement la semaine en cours, plus bas.'};}
+ return p;
+}
+const build=P.build;
+P.build=function(answers,opts,data){return plan(build.apply(this,arguments),answers||{});};
+P.__soinsPlan=true;P.soinsPlan=plan;
+})(globalThis);

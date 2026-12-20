@@ -1274,6 +1274,116 @@ body.rp-open.rp-fullscreen .bnav{display:none !important;}
 #dietPlan>#dietMonthHome::before{content:'Pour aller plus loin';display:block;padding:18px 22px 4px;font:700 11px/1.2 'League Spartan',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-m)}
 #dietPlan>#dietMonthHome:empty::before{display:none}
 #dietPlan>#dietApplyGuide{margin-top:6px}
+/* Diététique (29/11/2026) : les 4 rubriques en premier, en tuiles violettes ; repère du jour compact ; guides réunis. */
+#dietPlan>#dietTabsBar{order:2}
+#dietPlan>#dietRhythmHome{order:3}
+#dietRhythmHome>#nutritionDailyGuidance{order:0;margin-top:0!important}
+#dietRhythmHome>#holisticaWeekMenu{order:1;margin-top:14px!important}
+#dietPlan .diet-tabs{grid-template-columns:1fr 1fr;gap:12px;padding:18px 16px 14px}
+#dietPlan .diet-tabs::before{content:none;display:none}
+#dietPlan .diet-tab,#dietPlan .diet-tab.active{align-items:flex-start;justify-content:flex-start;text-align:left;gap:4px;min-height:128px;padding:16px 14px 15px;border:0;border-radius:24px;color:#fff;background:radial-gradient(circle at 100% 0,#ffffff1c 0 62px,transparent 63px),linear-gradient(150deg,#5B4EA8 0%,#7B6EC8 55%,#A880C0 100%);box-shadow:0 10px 22px rgba(91,62,142,.22)}
+#dietPlan .diet-tab[data-tab="Journal"]{background:radial-gradient(circle at 100% 0,#ffffff1c 0 62px,transparent 63px),linear-gradient(150deg,#6a58b4 0%,#8a72c4 55%,#b48bc3 100%)}
+#dietPlan .diet-tab[data-tab="Season"]{background:radial-gradient(circle at 100% 0,#ffffff1c 0 62px,transparent 63px),linear-gradient(150deg,#7461b8 0%,#9479c6 55%,#c093c6 100%)}
+#dietPlan .diet-tab[data-tab="Tips"]{background:radial-gradient(circle at 100% 0,#ffffff1c 0 62px,transparent 63px),linear-gradient(150deg,#6554a8 0%,#8870b9 55%,#b58bbf 100%)}
+#dietPlan .diet-tab .diet-tab-ic,#dietPlan .diet-tab.active .diet-tab-ic{width:44px;height:44px;padding:10px;margin-bottom:6px;border-radius:50%;background:#ffffff2a;color:#fff}
+#dietPlan .diet-tab>span:last-child::after{font-size:18px;font-weight:800;line-height:1.1;color:#fff}
+#dietPlan .diet-tab::after{position:relative;z-index:1;font:500 12.5px/1.3 'League Spartan',sans-serif;color:#ffe3c8}
+#dietPlan .diet-tab[data-tab="Plan"]::after{content:'Mes repas et mes portions'}
+#dietPlan .diet-tab[data-tab="Journal"]::after{content:'Ce que j\2019 ai mangé aujourd\2019 hui'}
+#dietPlan .diet-tab[data-tab="Season"]::after{content:'Les aliments du mois'}
+#dietPlan .diet-tab[data-tab="Tips"]::after{content:'Ayurveda et santé'}
+#dietPlan .diet-tab:focus-visible{outline:3px solid #ffd0a5;outline-offset:3px}
+#dietPlan>#dietRhythmHome{margin:0 16px 8px!important;padding-top:0!important}
+#dietRhythmHome>#nutritionDailyGuidance{padding:13px 16px!important;border-radius:20px;margin-bottom:0!important}
+#dietRhythmHome>#nutritionDailyGuidance>h3{font:700 11px/1.2 'League Spartan',sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-m)!important;margin:0 0 9px!important}
+#dietRhythmHome>#nutritionDailyGuidance:has(.hng-phase-button)>p{display:none}
+#dietRhythmHome>#nutritionDailyGuidance .hng-phase-button{font-size:14px;padding:9px 14px}
+#dietPlan>#dietMonthHome{margin:0 16px!important}
+#dietPlan>#dietMonthHome .hnm-month{border-radius:22px 22px 0 0;border-bottom:0;padding:16px 18px}
+#dietPlan>#dietMonthHome .hms-month>summary{font-size:15.5px}
+#dietPlan>#dietMonthHome::before{padding:14px 6px 8px}
+#dietPlan>#dietApplyGuide{margin:0 16px 22px!important;border-radius:0 0 22px 22px;border-top:1px solid #eee7f6}
+#dietPlan:has(>#dietMonthHome:empty)>#dietApplyGuide,#dietPlan:not(:has(#dietMonthHome .hnm-month))>#dietApplyGuide{border-radius:22px;border-top:1px solid #dacee9}
+#dietPlan>#dietApplyGuide>summary{font-size:15.5px;padding:16px 18px}
+#dietPlan>#dietApplyGuide>summary>svg{display:none}
+
+/* Regarder sur YouTube ou ma télé (29/11/2026, version simple) */
+.vd-tv{margin:14px 20px 0;font-family:'League Spartan',sans-serif}
+.vd-tv-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px;border-radius:16px;background:var(--grad);color:#fff!important;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 8px 18px rgba(91,62,142,.2)}
+.vd-tv-note{margin:10px 4px 0;font-size:15px;line-height:1.5;color:#3D3860;text-align:center}
+.hc-account-existing{display:grid;gap:10px;margin-top:12px}
+
+/* 01/12/2026 : liens « Mot de passe oublié » et « Erreur d’adresse » lisibles sur le fond violet. */
+button.si-forgot{color:#fff!important;font-family:'League Spartan',sans-serif!important;font-weight:600;background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+</style>
+<style id="diet-how-style">#dietHomeHeader .diet-how{position:relative;z-index:1;margin-top:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:18px;color:#fff}#dietHomeHeader .diet-how summary{cursor:pointer;list-style:none;padding:12px 16px;font:700 15px/1.2 "League Spartan",sans-serif;display:flex;justify-content:space-between;align-items:center}#dietHomeHeader .diet-how summary::-webkit-details-marker{display:none}#dietHomeHeader .diet-how summary::after{content:"+";font-size:22px;line-height:1}#dietHomeHeader .diet-how[open] summary::after{content:"–"}#dietHomeHeader .diet-how-body{padding:0 16px 14px;font-size:14px;line-height:1.5}#dietHomeHeader .diet-how-body p{margin:0 0 10px}#dietHomeHeader .diet-how-body ol{margin:0 0 10px;padding-left:20px}#dietHomeHeader .diet-how-body li{margin-bottom:6px}.hp-weeks article.is-current{background:#fff!important;color:#3f2b63!important;box-shadow:0 10px 28px rgba(60,30,110,.25);outline:3px solid #efaf7d}.hp-weeks article.is-current small{color:#c46a2c!important}.hp-weeks article.is-current h4{color:#5b3e8e!important}.hp-weeks article.is-current p,.hp-weeks article.is-current li{color:#3f2b63!important}.hp-week-tasks{list-style:none;margin:10px 0 0;padding:0}.hp-week-tasks li{position:relative;padding:7px 0 7px 30px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;line-height:1.4}.hp-weeks article.is-current .hp-week-tasks li{border-top-color:#eee7f5}.hp-week-tasks li::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border:2px solid currentColor;border-radius:6px;opacity:.8}.hp-weeks-intro{margin-top:-4px}.hp-week-tasks li{cursor:pointer;-webkit-tap-highlight-color:transparent}.hp-week-tasks li.is-done{opacity:.6;text-decoration:line-through}.hp-week-tasks li.is-done::before{background:#efaf7d;border-color:#efaf7d;opacity:1}.hp-week-tasks li.is-done::after{content:"✓";position:absolute;left:6px;top:7px;font-size:13px;font-weight:800;color:#fff}</style>
+<script id="holistica-retour">
+/* Retour d'une ancienne abonnée (04/12/2026).
+   1) Abonnement terminé : la démo explique comment revenir avec la même adresse (le serveur rattache le paiement au compte).
+   2) Au retour : choix « Reprendre où j'en étais » ou « Repartir de zéro », proposé une seule fois par nouvel abonnement. */
+var hcReturnPending=false;
+function hcEscRetour(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function hcIsNativeApp(){return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}
+function hcFormerMemberCard(){
+ const f=window.hcFormerMember;if(!f||!currentUser)return '';
+ const mail=hcEscRetour(f.email);
+ const link=hcIsNativeApp()?'<p class="hc-ret-site">Rendez-vous sur <strong>www.holisticaclub.com</strong></p>':'<a class="hc-ret-btn" href="https://buy.stripe.com/3cI4gAg3l2cZ4sI82R7IY0o?prefilled_email='+encodeURIComponent(f.email)+'" target="_blank" rel="noopener">Reprendre mon abonnement</a>';
+ return '<section class="hc-ret-card"><h3>Ton abonnement est terminé</h3><p>Bonne nouvelle : <strong>ton compte est conservé</strong>. Pour revenir, pas besoin de créer un nouveau compte.</p><ol><li>Reprends l’abonnement Holistica Club sur le site, <strong>avec cette même adresse</strong> : '+mail+'</li><li>Reviens ici et touche le bouton ci-dessous : ton espace se rouvre, avec le même mot de passe.</li></ol>'+link+'<button type="button" class="hc-ret-btn hc-ret-ghost" onclick="hcCheckReturn(this)">J’ai repris mon abonnement</button></section>';
+}
+async function hcCheckReturn(btn){
+ if(btn){btn.disabled=true;btn.textContent='Vérification…';}
+ try{await loadProfileAndEnter({forceClaim:true});}
+ finally{if(btn&&document.body.contains(btn)){btn.disabled=false;btn.textContent='J’ai repris mon abonnement';}}
+ if(isFreeDemo())toast('Abonnement pas encore trouvé avec '+(currentUser?.email||'cette adresse')+'. Attends 1 minute après le paiement, puis réessaie.');
+}
+function hcDetectReturn(profile){
+ const sub=profile?.stripe_subscription_id;hcCurrentSub=sub||null;if(!sub)return false;
+ if(routineState._membershipSeen===sub)return false;
+ const started=String(profile.subscription_started_at||'').slice(0,10),last=[...loginDates].sort().pop();
+ const back=!!(last&&/^\d{4}-\d{2}-\d{2}$/.test(started)&&last<started&&Date.parse(started)-Date.parse(last)>=7*86400000);
+ if(!back){routineState._membershipSeen=sub;}
+ return back;
+}
+function hcCloseReturn(){document.getElementById('hcReturnDialog')?.remove();}
+function hcOpenReturnChoice(){
+ if(!currentUser||isFreeDemo())return;hcCloseReturn();
+ const d=document.createElement('div');d.id='hcReturnDialog';d.className='hc-ret-overlay';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML='<div class="hc-ret-box"><h3>Bon retour '+hcEscRetour(userProfile.name||'')+' 🌿</h3><p>Ton abonnement est réactivé. Comment veux-tu reprendre ?</p><button type="button" class="hc-ret-btn" data-ret="keep">Reprendre où j’en étais</button><p class="hc-ret-small">Tu retrouves ton profil, tes bilans et ton historique.</p><button type="button" class="hc-ret-btn hc-ret-ghost" data-ret="reset">Repartir de zéro</button><p class="hc-ret-small">Tu refais ton questionnaire d’accueil et tes bilans, comme une nouvelle inscrite. Ton historique est effacé.</p></div>';
+ d.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-ret]');if(!b)return;
+  if(b.dataset.ret==='keep'){routineState._membershipSeen=hcCurrentSub;hcReturnPending=false;saveProfile();hcCloseReturn();toast('Bon retour parmi nous ✓');return;}
+  if(b.dataset.ret==='reset'){
+   if(!confirm('Repartir de zéro ? Ton historique, tes bilans et ton profil seront effacés. Ton abonnement, ton adresse et ton mot de passe restent les mêmes.'))return;
+   b.disabled=true;b.textContent='Remise à zéro…';
+   try{await hcResetAccount();}catch(err){b.disabled=false;b.textContent='Repartir de zéro';toast('La remise à zéro n’a pas pu se faire. Vérifie ta connexion et réessaie.');}
+  }
+ });
+ document.body.append(d);
+}
+var hcCurrentSub=null;
+async function hcResetAccount(){
+ const id=currentUser.id;
+ const {data:row,error:readErr}=await appTable('profiles').select('stripe_subscription_id').eq('id',id).single();
+ if(readErr)throw readErr;
+ const patch={name:'',dosha:'vata',dosha_v:33,dosha_p:33,dosha_k:34,goal:'bien-être',routine_state:{_membershipSeen:row.stripe_subscription_id},wellness_log:[],food_log:[],session_dates:[],completed_videos:[],video_start_dates:{},tried_recipes:[],badges_unlocked:[],read_dossiers:[],xp:0,sessions:0,streak:0,last_celebrated_level:1,birth_date:null,birth_time:null,birth_place:null,last_period_start:null,mood_score:0,sleep_score:7,stress_score:5,last_monthly_eval_at:null,updated_at:new Date().toISOString()};
+ clearTimeout(saveTimer);pendingProfileSave=null;
+ const {error}=await appTable('profiles').update(patch).eq('id',id);
+ if(error)throw error;
+ try{for(const k of Object.keys(localStorage))if(k.includes(id))localStorage.removeItem(k);}catch(e){}
+ hcCloseReturn();location.reload();
+}
+</script>
+<style id="holistica-retour-style">.hc-ret-card{margin:16px 20px;padding:20px;border-radius:22px;background:linear-gradient(135deg,#5b3e8e,#8c72cb);color:#fff;box-shadow:0 10px 26px rgba(60,30,110,.22)}.hc-ret-card h3{margin:0 0 8px;font:800 21px/1.2 'League Spartan',sans-serif;color:#fff}.hc-ret-card p,.hc-ret-card li{font-size:15px;line-height:1.5;color:#fff}.hc-ret-card ol{padding-left:20px;margin:10px 0 14px}.hc-ret-card li{margin-bottom:6px}.hc-ret-site{text-align:center;margin:0 0 10px}
+.hc-ret-btn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:10px;padding:14px 16px;border-radius:999px;border:0;background:#efaf7d;color:#3f2b63;font:700 16px/1.2 'League Spartan',sans-serif;cursor:pointer}.hc-ret-ghost{background:#fff;color:#5b3e8e}
+.hc-ret-overlay{position:fixed;inset:0;z-index:99999;background:rgba(40,20,70,.55);display:flex;align-items:center;justify-content:center;padding:20px}.hc-ret-box{background:#fff;border-radius:26px;padding:24px 20px;max-width:380px;width:100%;color:#3f2b63}.hc-ret-box h3{margin:0 0 8px;font:800 22px/1.2 'League Spartan',sans-serif;color:#5b3e8e}.hc-ret-box p{margin:0 0 6px;font-size:15px;line-height:1.5}.hc-ret-box .hc-ret-ghost{border:2px solid #8c72cb}.hc-ret-small{font-size:13px!important;color:#6d5f86;margin-top:6px!important}</style>
+<style id="holistica-titres-video">/* 04/12/2026 : titre des routines dans la bande blanche du haut, entre les boutons, au-dessus de la ligne de progression (plus sur la vidéo). */
+#routinePlayer #rpTitle{top:calc(env(safe-area-inset-top,0px) + 8px)!important;left:62px!important;right:62px!important;height:48px!important;bottom:auto!important;margin:0!important;padding:0!important;transform:none!important;display:flex!important;align-items:center;justify-content:center;text-align:center;font-size:16.5px!important;line-height:1.2!important;color:#5b3e8e!important;-webkit-text-fill-color:#5b3e8e!important;text-shadow:none!important;background:none!important;z-index:6;overflow:hidden}
+#routinePlayer .rpi-rest-scene{padding-top:calc(env(safe-area-inset-top,0px) + 84px)!important;justify-content:flex-start}
+#routinePlayer .rpi-rest-scene>.rp-vid,#routinePlayer .rpi-rest-scene>video,#routinePlayer .rpi-rest-scene>iframe{position:static!important;inset:auto!important;transform:none!important;width:100%!important;height:28dvh!important;min-height:140px;object-fit:contain!important;border-radius:16px;background:#fff;flex-shrink:0;filter:none!important;opacity:1!important}
+#routinePlayer .rpi-rest-scene .rpi-rest{height:auto!important;justify-content:flex-start!important;padding:10px 8px 0!important;overflow:visible}
+#routinePlayer .rpi-rest-scene .rpi-rest h2{color:#6b53a6!important;-webkit-text-fill-color:#6b53a6;font-size:22px!important;margin:10px 0 4px!important}
+#routinePlayer .rpi-rest-scene .rpi-rest .rpi-ring{width:132px!important;height:132px!important}
+#routinePlayer .rpi-rest-scene .rpi-rest .rpi-time{font-size:40px!important}
 </style>
 </head>
 <body>
@@ -1567,6 +1677,7 @@ body.rp-open.rp-fullscreen .bnav{display:none !important;}
 <div class="blob b1"></div><div class="blob b2"></div>
 <div class="rc-h1">Ton plan <em>alimentaire</em></div>
 <div class="rc-sub">Personnalisé selon ton dosha, ton régime et tes objectifs</div>
+<details class="diet-how"><summary>Comment ça marche ?</summary><div class="diet-how-body"><p><strong>Ton plan alimentaire change toutes les 2 semaines</strong>, le 1<sup>er</sup> et le 16 de chaque mois. Il est choisi selon ton profil ayurvédique (ton dosha), la saison, ton régime et tes allergies.</p><ol><li><strong>Ton plan alimentaire personnalisé</strong> : tes repas de la quinzaine, avec les quantités adaptées à tes besoins.</li><li><strong>Ton journal quotidien</strong> : note ce que tu manges et suis tes protéines, glucides et lipides.</li><li><strong>Mes aliments de saison</strong> : les légumes, fruits et épices du mois.</li><li><strong>Conseils santé et ayurvédiques</strong> : les conseils de la quinzaine et les épices de ton dosha.</li></ol><p><strong>Ton repère du jour</strong>, juste en dessous, s’adapte à la phase de ton cycle (règles, après les règles, ovulation, avant les règles), à ton énergie et à ton activité du jour.</p></div></details>
 </div>
 <button class="diet-back-btn" id="dietBackBtn" onclick="closeDietTab()" style="display:none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Retour</span></button>
 <div class="diet-tabs" id="dietTabsBar">
@@ -2076,7 +2187,7 @@ Ton <b>signe solaire</b> (le signe où se trouvait le Soleil à ta naissance) re
 <button class="vd-back" onclick="closeVD()">←</button>
 <div class="vd-player" id="vdPlayerWrap"><div id="vdIframe"></div><button class="vd-fs-btn" onclick="toggleVideoFullscreen()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg> Plein écran</button></div>
 <div id="vdPlaybackMessage" hidden style="padding:14px 20px;background:var(--lav-pale);"><p id="vdPlaybackText" role="status"></p><button class="journey-replay-btn" onclick="if(currentVid)openVD(currentVid)">Réessayer la lecture</button></div>
-<div style="padding:10px 20px;font-size:12px;"><a id="vdYoutubeLink" target="_blank" rel="noopener" style="color:var(--purple);text-decoration:underline;">Ouvrir sur YouTube si la vidéo ne démarre pas</a></div>
+<div class="vd-tv" id="vdTvGuide"><a id="vdYoutubeLink" class="vd-tv-btn" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Regarder sur YouTube ou ma télé</a><p class="vd-tv-note">La vidéo s’ouvre dans YouTube. Pour la mettre sur ta télé, touche l’icône d’écran en haut de la vidéo.</p></div>
 <div class="vd-title" id="vdTitle"></div>
 <div class="vd-stats"><div class="vd-stats-row"><div class="vds"><div class="vds-l">Durée</div><div class="vds-v" id="vdDur">—</div></div><div class="vds"><div class="vds-l">Catégorie</div><div class="vds-v" id="vdCat">—</div></div><div class="vds"><div class="vds-l">Dosha</div><div class="vds-v" id="vdDosha">—</div></div></div></div>
 <div class="vd-bens"><div class="vd-sec">Bénéfices</div><div id="vdBens"></div></div>
@@ -2340,7 +2451,18 @@ window.HolisticaAccount = (() => {
         if(result.error) throw result.error;
         cooldown.set(key,Date.now()+60000);
         form.querySelectorAll('input[type=password]').forEach(i=>i.value='');
-        if(action === 'signup') message(result.data?.session ? 'Ton compte est créé. Tu peux accéder à ton espace.' : 'Si une confirmation est nécessaire, un e-mail a été demandé. Vérifie ta boîte mail et les indésirables. Si tu as déjà un compte, utilise la connexion ou la réinitialisation.');
+        if(action === 'signup') {
+          const signupUser = result.data?.user;
+          // 30/11/2026 : adresse déjà inscrite (Supabase n'envoie alors aucun e-mail) : on le dit clairement.
+          if(!result.data?.session && signupUser && Array.isArray(signupUser.identities) && signupUser.identities.length === 0) {
+            message('Cette adresse a déjà un compte Holistica, donc aucun nouvel e-mail n’est envoyé. Connecte-toi avec ton mot de passe (ou avec Google ou Apple si tu les as utilisés), ou choisis un nouveau mot de passe.');
+            const status = body.querySelector('[role=status]');
+            if(status) status.insertAdjacentHTML('afterend','<div class="hc-account-existing"><button class="hc-account-primary" type="button" data-action="forgot-existing">Choisir un nouveau mot de passe</button><button class="hc-account-link" type="button" data-action="signin-existing">Me connecter</button></div>');
+            const again = body.querySelector('[data-action=forgot-existing]');
+            if(again) again.dataset.email = address;
+            status?.scrollIntoView({block:'center',behavior:'smooth'});
+          } else message(result.data?.session ? 'Ton compte est créé. Tu peux accéder à ton espace.' : 'C’est presque fini : un e-mail de confirmation vient de t’être envoyé. Ouvre-le et touche le lien. Pense à regarder aussi dans les indésirables (spam).');
+        }
         if(action === 'forgot') message('Si un compte correspond à cette adresse, un e-mail de réinitialisation a été demandé. Vérifie aussi les indésirables.');
         if(action === 'resend') message('Si ce compte attend une confirmation, un nouvel e-mail a été demandé. Utilise le lien le plus récent.');
         if(action === 'settings') message('Demande enregistrée. Confirme les liens reçus par e-mail. Ton adresse actuelle reste utilisable jusqu’à la validation.');
@@ -2357,6 +2479,8 @@ window.HolisticaAccount = (() => {
     body.addEventListener('click',e=>{
       const action=e.target.closest('[data-action]')?.dataset.action;
       if(!action) return;
+      if(action==='forgot-existing') { void open('forgot', e.target.closest('[data-action]').dataset.email || ''); return; }
+      if(action==='signin-existing') { dialog.close(); return; }
       if(action==='help') void open('help');
       else if(action==='forgot') void open('forgot',verifiedUser?.email || '');
       else void submit(action);
@@ -2621,7 +2745,7 @@ function renderFreeDemo(route){
  else if(route==='astroScreen')content=demoCard('Astrologie',d.astro);
  else if(route==='badgesScreen')content=demoCard('Mes badges',d.badges);
  else content=demoList(d.history);
- screen.innerHTML=`<div class="d-top"><div class="blob b1"></div><div class="blob b2"></div><div class="dz"><div class="d-name">${route==='dashboard'?d.greeting+' '+d.displayName:d.titles[route]||'Démonstration'}</div><div class="d-pill">Profil ${d.dosha} · ${d.season} · Démonstration</div></div></div><div class="scroll"><p class="demo-notice">${d.notice}</p>${content}</div>`;
+ screen.innerHTML=`<div class="d-top"><div class="blob b1"></div><div class="blob b2"></div><div class="dz"><div class="d-name">${route==='dashboard'?d.greeting+' '+d.displayName:d.titles[route]||'Démonstration'}</div><div class="d-pill">Profil ${d.dosha} · ${d.season} · Démonstration</div></div></div><div class="scroll">${hcFormerMemberCard()}<p class="demo-notice">${d.notice}</p>${content}</div>`;
  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));screen.classList.add('active');screen.scrollTop=0;
  document.getElementById('bnav').style.display='flex';
  document.querySelectorAll('.ni,.ni-ctr').forEach(el=>{const active=el.id==='ni-'+route;el.classList.toggle('act',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
@@ -3083,6 +3207,7 @@ async function loadProfileAndEnter({forceClaim=false}={}){
  let profile=entry.profile;
  if(typeof hcApplyCourseMode==='function')hcApplyCourseMode(false);
  const paidProfile=profile&&(!profile.transformation_expires_at||new Date(profile.transformation_expires_at)>new Date())&&['active','trialing'].includes(profile.subscription_status)&&['equilibre','immersion'].includes(profile.subscription_plan);
+ window.hcFormerMember=!paidProfile&&profile&&profile.stripe_subscription_id&&['canceled','unpaid','incomplete_expired','past_due','paused','incomplete'].includes(profile.subscription_status)?{email:currentUser.email||profile.email||''}:null;
  if(!paidProfile){activateFreeDemo();return;}
  personalDataMode='paid';
  queueMemberExtras(loadingUserId);
@@ -3108,7 +3233,7 @@ async function loadProfileAndEnter({forceClaim=false}={}){
  unlockedBadges=new Set(profile.badges_unlocked||[]);
  readDossiers=new Set(profile.read_dossiers||[]);
  loginDates=new Set(profile.login_dates||[]);
- profileSaveBaseline=collectProfilePayload();
+ profileSaveBaseline=cloneProfileValue(collectProfilePayload()); // copie : sinon les changements du jour (thème astral, bilans…) passaient inaperçus
  displayedLocalDay=localDateStr();
  restoreSleepInputs();
  // Détection d'un "retour" : y avait-il déjà une connexion avant aujourd'hui, avec un
@@ -3119,6 +3244,7 @@ async function loadProfileAndEnter({forceClaim=false}={}){
  const gapDays=Math.floor((today-lastPrevious)/86400000);
  if(gapDays>=20)hadComeback=true;
  }
+ hcReturnPending=hcDetectReturn(profile);
  // Log du jour de connexion actuel (dédupliqué automatiquement par le Set), sert de base au système de paliers tous les 15 jours actifs
  loginDates.add(localDateStr());
  streak=calcStreak();
@@ -3142,6 +3268,7 @@ async function loadProfileAndEnter({forceClaim=false}={}){
  }
  if(!profile.name){obStep=0;obChoiceIdx=-1;doshaAnswers={};doshaPage=0;retakeDoshaMode=false;document.getElementById('bnav').style.display='none';go('onboarding');renderOB();return;}
  go('dashboard');enterApp();addXP(0);checkBadges(true);
+ if(hcReturnPending)setTimeout(hcOpenReturnChoice,600);
  const wtAlreadySeenLocally=localStorage.getItem('holistica_wt_seen_'+(userProfile.email||''))==='1';
  // Tutoriel retiré.
  saveProfile();
@@ -5871,10 +5998,10 @@ function cpShowStep(){
   if(st.type==='ex'){
     const c=cpClipsMap[st.e.clip_id]||{};
     vid.style.display='block';
-    const base=c.yt_id?`https://${BUNNY_CDN_HOST}/${encodeURIComponent(c.yt_id)}`:'';
+    const base=c.yt_id?`https://${BUNNY_CDN_HOST}/${encodeURIComponent(String(c.yt_id||'').trim())}`:'';
     vid.innerHTML=c.yt_id?`<video src="${base}/play_720p.mp4" poster="${base}/thumbnail.jpg" playsinline webkit-playsinline muted loop autoplay preload="auto"></video>`:'';
     const ve=vid.querySelector('video');
-    if(ve){ve.muted=true;ve.play().catch(()=>{});ve.addEventListener('error',()=>{vid.innerHTML=`<iframe src="https://iframe.mediadelivery.net/embed/${BUNNY_LIBRARY_ID}/${encodeURIComponent(c.yt_id)}?autoplay=true&loop=true&muted=true&preload=true" allow="autoplay;encrypted-media"></iframe>`;},{once:true});}
+    if(ve){ve.muted=true;ve.play().catch(()=>{});ve.addEventListener('error',()=>{vid.innerHTML=`<iframe src="https://iframe.mediadelivery.net/embed/${BUNNY_LIBRARY_ID}/${encodeURIComponent(String(c.yt_id||'').trim())}?autoplay=true&loop=true&muted=true&preload=true" allow="autoplay;encrypted-media"></iframe>`;},{once:true});}
     const isTime=st.e.mode==='duree';
     body.innerHTML=`<div class="cp-p-name">${cpEsc(c.nom||'Mouvement')}</div><div class="cp-p-val" id="cpPVal">${isTime?cpFmtSec(st.e.valeur||30):'× '+(st.e.valeur||10)}</div>${st.e.note?`<div class="cp-p-note">${cpEsc(st.e.note)}</div>`:''}`;
     main.textContent=p.i===p.steps.length-1?'Terminer ✓':'Suivant ✓';
@@ -6136,7 +6263,7 @@ function capitalizeFirst(s){
  return s.charAt(0).toUpperCase()+s.slice(1);
 }
 function bunnyIframeHtml(clip){
- return `<iframe src="https://iframe.mediadelivery.net/embed/${BUNNY_LIBRARY_ID}/${clip.yt_id}?autoplay=true&loop=false&controls=false&muted=${rpIsMuted?'true':'false'}" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;" allowfullscreen="true"></iframe>`;
+ return `<iframe src="https://iframe.mediadelivery.net/embed/${BUNNY_LIBRARY_ID}/${encodeURIComponent(String(clip.yt_id||'').trim())}?autoplay=true&loop=false&controls=false&muted=${rpIsMuted?'true':'false'}" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;" allowfullscreen="true"></iframe>`;
 }
 let rpIsMuted=true; // démarre en muet pour garantir le lancement automatique (règle des navigateurs), l'utilisatrice peut réactiver le son
 function toggleRoutineMute(){
@@ -7463,6 +7590,17 @@ function openAstro(){
  if(userProfile.birthDate)renderAstroResult();
  renderAstroDetail();
  go('astroScreen');
+ if(userProfile.birthDate&&!window._astroData)astroAutoRecalc();
+}
+// Thème déjà renseigné mais résultat absent : on le recalcule tout seul, avec le lieu de naissance retrouvé.
+async function astroAutoRecalc(){
+ if(isFreeDemo()||astroAutoRecalc.busy)return;astroAutoRecalc.busy=true;
+ try{
+  if(userProfile.birthLat===undefined&&userProfile.birthPlace){
+   try{const r=await fetch('https://app.holisticaclub.com/.netlify/functions/geocode-city?q='+encodeURIComponent(userProfile.birthPlace.split(',')[0]));const c=(await r.json()).cities?.[0];if(c&&c.lat!==undefined)astroCitySelected=c;}catch(e){}
+  }
+  await calculateAstro();
+ }finally{astroAutoRecalc.busy=false;}
 }
 /* ═══════ RECHERCHE DE VILLE DE NAISSANCE ═══════ */
 let astroCitySelected=null;
@@ -9669,17 +9807,42 @@ window.hcMoveExamCorrection=delta=>{const next=hcCorrectionPage+delta;if(next>=0
 })();
 
 </script>
-<script src="holistica-routine-music.js?v=20261127-routines"></script><script src="holistica-routine-intervals.js?v=20261118-sport-violet"></script>
-<link rel="stylesheet" href="holistica-hair-questionnaire.css"><script src="holistica-hair-questionnaire.js?v=20261027-entry-feedback"></script><script src="holistica-face.js"></script>
+<script src="holistica-routine-music.js?v=20261127-routines"></script><script src="holistica-routine-intervals.js?v=20261204-recup"></script>
+<link rel="stylesheet" href="holistica-hair-questionnaire.css"><script src="holistica-hair-questionnaire.js?v=20261201-soins"></script><script src="holistica-face.js?v=20261201-soins"></script>
 <link rel="stylesheet" href="holistica-care-routes.css"><script src="holistica-care-routes.js?v=20261027-entry-feedback"></script>
 <link rel="stylesheet" href="holistica-simple-entry.css?v=20261027-entry-feedback"><script src="holistica-simple-entry.js?v=20261027-entry-feedback"></script>
 <link rel="stylesheet" href="holistica-daily-choice.css?v=20261027-entry-feedback"><script src="holistica-daily-choice.js?v=20261027-entry-feedback"></script>
 <link rel="stylesheet" href="holistica-real-progress.css?v=20261027-entry-feedback"><script src="holistica-real-progress.js?v=20261027-entry-feedback"></script>
 <link rel="stylesheet" href="holistica-useful.css"><script src="holistica-useful-core.js"></script><script src="holistica-useful.js?v=20261127-favoris"></script>
-<link rel="stylesheet" href="holistica-client-experience.css"><script src="holistica-client-experience.js"></script><link rel="stylesheet" href="holistica-pathways.css"><script src="holistica-quality-core.js"></script><script src="holistica-pathways.js"></script><link rel="stylesheet" href="holistica-quality.css"><script src="holistica-quality.js"></script><link rel="stylesheet" href="holistica-continuity.css"><script src="holistica-continuity-core.js"></script><script src="holistica-continuity.js"></script><link rel="stylesheet" href="holistica-nutrition-guidance.css"><script src="holistica-nutrition-guidance.js"></script><link rel="stylesheet" href="holistica-weekly-meal.css"><script src="holistica-weekly-meal.js"></script><script src="holistica-care-memory.js"></script><link rel="stylesheet" href="holistica-day.css"><script src="holistica-day.js"></script><link rel="stylesheet" href="holistica-daylog.css"><script src="holistica-daylog.js"></script><link rel="stylesheet" href="holistica-retention.css"><script src="holistica-retention-core.js"></script><script src="holistica-retention.js?v=20261118-sport-violet"></script><link rel="stylesheet" href="holistica-week-menu.css"><script src="holistica-week-menu-core.js"></script><script src="holistica-meals-simple.js"></script><script src="holistica-week-menu.js"></script><link rel="stylesheet" href="holistica-nutrition-month.css"><script src="holistica-nutrition-month.js"></script><link rel="stylesheet" href="holistica-home-flow.css"><script src="holistica-home-flow.js"></script><link rel="stylesheet" href="holistica-challenges.css?v=20261128-defis"><script src="holistica-challenges.js?v=20261128-defis"></script><link rel="stylesheet" href="holistica-sport.css?v=20261128-lecteur">
+<link rel="stylesheet" href="holistica-client-experience.css"><script src="holistica-client-experience.js"></script><link rel="stylesheet" href="holistica-pathways.css"><script src="holistica-quality-core.js"></script><script src="holistica-pathways.js"></script><link rel="stylesheet" href="holistica-quality.css"><script src="holistica-quality.js"></script><link rel="stylesheet" href="holistica-continuity.css"><script src="holistica-continuity-core.js"></script><script src="holistica-continuity.js"></script><link rel="stylesheet" href="holistica-nutrition-guidance.css"><script src="holistica-nutrition-guidance.js"></script><link rel="stylesheet" href="holistica-weekly-meal.css"><script src="holistica-weekly-meal.js"></script><script src="holistica-care-memory.js"></script><link rel="stylesheet" href="holistica-day.css"><script src="holistica-day.js"></script><link rel="stylesheet" href="holistica-daylog.css"><script src="holistica-daylog.js"></script><link rel="stylesheet" href="holistica-retention.css"><script src="holistica-retention-core.js"></script><script src="holistica-retention.js?v=20261118-sport-violet"></script><link rel="stylesheet" href="holistica-week-menu.css"><script src="holistica-week-menu-core.js"></script><script src="holistica-meals-simple.js"></script><script src="holistica-week-menu.js"></script><link rel="stylesheet" href="holistica-nutrition-month.css"><script src="holistica-nutrition-month.js"></script><link rel="stylesheet" href="holistica-home-flow.css"><script src="holistica-home-flow.js"></script><link rel="stylesheet" href="holistica-challenges.css?v=20261128-defis"><script src="holistica-challenges.js?v=20261129-sans-banniere"></script><link rel="stylesheet" href="holistica-sport.css?v=20261204-titres">
 <link rel="stylesheet" href="holistica-seances-hub.css?v=20261127-hub">
 <link rel="stylesheet" href="holistica-daily-routine.css?v=20261128-routine"><script src="holistica-sport-catalog.js?v=20261118-sport-violet"></script><script src="holistica-sport-core.js?v=20261118-sport-violet"></script><script src="holistica-sport-music.js?v=20261118-sport-violet"></script><script src="holistica-sport.js?v=20261128-lecteur"></script>
 <script src="holistica-seances-hub.js?v=20261127-hub"></script>
 <script src="holistica-daily-routine.js?v=20261128-routine"></script>
-<script src="holistica-home-settle.js?v=20261128-fluide"></script></body>
+<script src="holistica-home-settle.js?v=20261204-fluide"></script>
+<script src="holistica-home-order.js?v=20261204"></script><script id="holistica-care-checks">
+/* Cases du programme soins (cheveux / visage) : cochées, elles sont enregistrées dans le compte, mois par mois. */
+(function(){
+ const monthKey=()=>new Intl.DateTimeFormat('fr-CA',{year:'numeric',month:'2-digit',timeZone:'Europe/Paris'}).format(new Date()).slice(0,7);
+ const kind=el=>el.closest('#holistica-face-questionnaire')?'face':'hair';
+ const key=li=>{const art=li.closest('article'),arts=[...art.parentElement.children],lis=[...li.parentElement.children];return (arts.indexOf(art)+1)+'-'+lis.indexOf(li);};
+ const can=()=>typeof currentUser!=='undefined'&&currentUser&&typeof isFreeDemo==='function'&&!isFreeDemo()&&typeof routineState!=='undefined';
+ function done(k){return (can()&&routineState._careChecks?.[k]?.[monthKey()])||[];}
+ function apply(root){root.querySelectorAll?.('.hp-week-tasks').forEach(ul=>{const k=kind(ul),d=done(k);ul.querySelectorAll('li').forEach(li=>{li.setAttribute('role','checkbox');li.tabIndex=0;const on=d.includes(key(li));li.classList.toggle('is-done',on);li.setAttribute('aria-checked',String(on));});});}
+ function toggle(li){
+  if(!can()){window.toast?.('Disponible avec ton abonnement');return;}
+  const k=kind(li),m=monthKey(),id=key(li);
+  const all=routineState._careChecks=routineState._careChecks||{};const byKind={...(all[k]||{})};
+  const [y,mo]=m.split('-').map(Number),prev=mo===1?(y-1)+'-12':y+'-'+String(mo-1).padStart(2,'0');
+  for(const old of Object.keys(byKind))if(old!==m&&old!==prev)delete byKind[old];
+  const list=new Set(byKind[m]||[]);list.has(id)?list.delete(id):list.add(id);byKind[m]=[...list];
+  routineState._careChecks={...all,[k]:byKind};saveProfile();apply(li.closest('.hp-weeks').parentElement);
+  if(!list.has(id))return;const ul=li.closest('.hp-week-tasks');if([...ul.children].every(x=>list.has(key(x))))window.toast?.('Bravo, ta semaine est faite ✓');
+ }
+ document.addEventListener('click',e=>{const li=e.target.closest?.('.hp-week-tasks li');if(li)toggle(li);});
+ document.addEventListener('keydown',e=>{const li=e.target.closest?.('.hp-week-tasks li');if(li&&(e.key===' '||e.key==='Enter')){e.preventDefault();toggle(li);}});
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches?.('.hp-weeks,.hp-week-tasks')||n.querySelector?.('.hp-week-tasks')))apply(n.closest?.('.hqh-app-overlay')||n);}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+</body>
 </html>

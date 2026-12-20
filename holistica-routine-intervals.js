@@ -53,7 +53,7 @@ openRoutineClip=function(animate){originalClear();stop();if(!routineQueue[routin
  if(s.phase==='work'){
   stopSpeech();document.getElementById('rpTitle').textContent=capitalizeFirst(clip.nom);document.getElementById('rpDureeTxt').textContent='45 s';stage(bunnyVideoHtml(clip));_bunnyEndedCallback=null;rpAttachVideo(clip,()=>{});const media=rpCurrentMedia();if(media?.tagName==='VIDEO'){media.loop=true;media.muted=true;}const hud=document.createElement('div');hud.className='rpi-hud';hud.innerHTML=ring('SECONDES');document.getElementById('rpVideoArea').append(hud);clipStartTimestamp=Date.now();
  }else{
-  if(s.phase==='rest')recordWatchedTime(clip);const media=rpCurrentMedia();media?.pause?.();document.getElementById('rpTitle').textContent='';document.getElementById('rpDureeTxt').textContent=s.phase==='rest'?'15 s':'3 s';
+  if(s.phase==='rest')recordWatchedTime(clip);const media=rpCurrentMedia();media?.pause?.();document.getElementById('rpTitle').textContent=s.phase==='rest'?'Récupération':'';document.getElementById('rpDureeTxt').textContent=s.phase==='rest'?'15 s':'3 s';
   const next=s.phase==='rest'?routineQueue[s.index+1]:clip;
   stage(`<div class="rpi-rest-scene">${bunnyVideoHtml(next)}<div class="rpi-rest"><span class="rpi-next">${s.phase==='rest'?'Prochain mouvement':'Installe-toi'}</span>${ring(s.phase==='rest'?'PAUSE':'PRÊTE ?')}<h2>${esc(next.nom)}</h2><p>${esc(cue(next).replace(/^À suivre : [^.]+\. /,''))}</p></div></div>`);syncSound();rpAttachVideo(next,()=>{});const preview=rpCurrentMedia();if(preview?.tagName==='VIDEO'){preview.loop=true;preview.muted=true;}if(s.phase==='rest')speakNext();
  }

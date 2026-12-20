@@ -12,6 +12,9 @@
  function reveal(){clearTimeout(quietTimer);clearTimeout(capTimer);observer?.disconnect();observer=null;dash.classList.remove('hc-settling');first=false;}
  function hasContent(){return scroll.children.length>2&&!!document.getElementById('hjHome');}
  function settle(){
+  // 04/12 : l'ordre est désormais fixé par holistica-home-order.js avant chaque affichage.
+  // Masquer puis réafficher l'accueil créait un clignotement : on n'en a plus besoin.
+  return;
   if(!dash.classList.contains('active'))return;
   const quiet=first?320:140,cap=first?2200:700;
   dash.classList.add('hc-settling');startedAt=Date.now();

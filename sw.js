@@ -1,9 +1,11 @@
 importScripts('/holistica-public-images.js');
-const CACHE_NAME = 'holistica-cache-v43-retouches-20261128';
+const CACHE_NAME = 'holistica-cache-v53-fluidite-20261204';
 const APP_SHELL = [
   '/index.html',
   '/holistica-home-flow.js',
   '/holistica-home-flow.css',
+  '/holistica-home-order.js',
+  '/holistica-home-settle.js',
   '/holistica-public-images.js',
   '/holistica-no-starch-data.js',
   '/holistica-nutrition-month-core.js',
@@ -59,7 +61,7 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Network-first for navigation (so updates show up fast), cache-first for the rest
+// Page de l'app : version enregistrée tout de suite + mise à jour en arrière-plan ; autres pages : réseau d'abord ; le reste : cache d'abord
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -72,19 +74,26 @@ self.addEventListener('fetch', (event) => {
   // — sinon les redirections de paiement externes se cassent (page blanche).
   if (new URL(request.url).origin !== self.location.origin) return;
 
+  if (request.mode === 'navigate' && u.pathname !== '/' && u.pathname !== '/index.html') {
+    // Autres pages (politique, installation, Mes défis…) : réseau d'abord, sans toucher à l'app.
+    event.respondWith(fetch(request, { cache: 'no-store' }).catch(() => caches.match(request)));
+    return;
+  }
+
   if (request.mode === 'navigate') {
+    // 04/12/2026 : ouverture instantanée. Si une version de l'app est déjà enregistrée sur
+    // l'appareil, on l'affiche tout de suite et on télécharge la nouvelle en arrière-plan
+    // (cache: 'no-store' pour contourner le cache HTTP de Safari) : elle sert à l'ouverture
+    // suivante. Sans version enregistrée (première visite), on attend le réseau comme avant.
+    const fresh = fetch(request, { cache: 'no-store' }).then((res) => {
+      if (res.ok) { const clone = res.clone(); caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', clone)); }
+      return res;
+    });
     event.respondWith(
-      // cache: 'no-store' force un vrai aller-retour réseau, en ignorant le cache HTTP
-      // du navigateur — sans ça, Safari peut renvoyer une version périmée d'index.html
-      // même en "network-first", ce qui bloquait les mises à jour chez certaines utilisatrices.
-      fetch(request, { cache: 'no-store' })
-        .then((res) => {
-          if(!res.ok)return res;
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', clone));
-          return res;
-        })
-        .catch(() => caches.match('/index.html'))
+      caches.open(CACHE_NAME).then((cache) => cache.match('/index.html')).then((cached) => {
+        if (cached) { event.waitUntil(fresh.catch(() => {})); return cached; }
+        return fresh.catch(() => caches.match('/index.html'));
+      })
     );
     return;
   }

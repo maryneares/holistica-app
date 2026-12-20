@@ -4,10 +4,11 @@
    « sautaient » 1 à 2 secondes après l'ouverture. Ici, un seul arbitre remet l'ordre voulu
    immédiatement après chaque modification, avant que l'écran ne soit redessiné :
      1. Ta phrase du jour (#astroWidget)
-     2. Bouger à mon rythme (#simpleDay)
+     2. Mes 7 jours pour bien démarrer (#hcStarter7, nouvelles abonnées seulement)
+     3. Bouger à mon rythme (#simpleDay)
      3. le reste, dans l'ordre où il se trouve. */
 (function(g){'use strict';
- const FIRST=['astroWidget','simpleDay'];
+ const FIRST=['astroWidget','hcStarter7','simpleDay'];
  let scroll=null,observer=null,busy=false;
  function visible(el){return el&&!el.hidden&&el.style.display!=='none';}
  function apply(){

@@ -1,5 +1,5 @@
 importScripts('/holistica-public-images.js');
-const CACHE_NAME = 'holistica-cache-v53-fluidite-20261204';
+const CACHE_NAME = 'holistica-cache-v54-rappels-20261220';
 const APP_SHELL = [
   '/index.html',
   '/holistica-home-flow.js',
@@ -109,6 +109,32 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => cached);
+    })
+  );
+});
+
+// Rappel quotidien (20/12/2026) : affiche la notification envoyée par send-daily-reminders.
+self.addEventListener('push', (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data && event.data.text() }; }
+  const title = data.title || 'Holistica';
+  event.waitUntil(self.registration.showNotification(title, {
+    body: data.body || 'Ton moment du jour t’attend.',
+    icon: '/icon-192.png',
+    badge: '/icon-192.png',
+    tag: data.tag || 'holistica-rappel',
+    data: { url: data.url || '/index.html' }
+  }));
+});
+
+// Toucher la notification ouvre l'app (ou la remet au premier plan si elle est déjà ouverte).
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || '/index.html';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const c of list) { if (new URL(c.url).origin === self.location.origin && 'focus' in c) return c.focus(); }
+      return self.clients.openWindow(url);
     })
   );
 });

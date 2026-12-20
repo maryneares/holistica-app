@@ -1,0 +1,25 @@
+/* Mes 7 jours pour bien démarrer + Mon rappel du jour (20/12/2026) */
+.hs7-card{margin:16px 20px;padding:22px 20px;border-radius:26px;background:linear-gradient(150deg,#5B4EA8 0%,#7B6EC8 55%,#A880C0 100%);color:#fff;font-family:'League Spartan',sans-serif;box-shadow:0 12px 28px rgba(91,62,142,.25)}
+.hs7-card>small{font-size:12px;font-weight:700;letter-spacing:.12em;color:#ffe3c8}
+.hs7-card h2{margin:10px 0 14px;font:800 25px/1.15 'League Spartan',sans-serif;color:#fff}
+.hs7-card p{margin:12px 0 0;font-size:16.5px;line-height:1.5;color:#fff}
+.hs7-dots{display:flex;gap:7px;list-style:none;margin:0;padding:0}
+.hs7-dots li{flex:1;display:grid;place-items:center;height:34px;border-radius:12px;background:rgba(255,255,255,.18);font-weight:700;font-size:15px;color:#fff}
+.hs7-dots li.done{background:#efaf7d;color:#3f2b63}
+.hs7-dots li.now{background:#fff;color:#5b3e8e;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.hs7-primary{display:block;width:100%;margin-top:18px;padding:15px;border:0;border-radius:999px;background:#efaf7d;color:#3f2b63;font:700 17px/1.2 'League Spartan',sans-serif;cursor:pointer}
+.hs7-link{display:block;margin:10px auto 0;padding:8px 12px;border:0;background:none;color:#fff;font:600 15px 'League Spartan',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hs7-ghost{display:block;width:100%;margin-top:12px;padding:13px;border:2px solid #fff;border-radius:999px;background:transparent;color:#fff;font:700 16px 'League Spartan',sans-serif;cursor:pointer}
+.hs7-note{font-size:14px!important;opacity:.9}
+.hs7-remind{margin-top:16px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.14)}
+.hs7-remind p{margin:0!important;font-size:15px!important}
+.hr7-card{margin:18px 20px 0;padding:20px;border:1px solid #ded3ee;border-radius:22px;background:linear-gradient(135deg,#f1eafa,#fff8ef);font-family:'League Spartan',sans-serif;color:#3d3454}
+.hr7-head{display:flex;gap:14px;align-items:flex-start}
+.hr7-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#e8def5;font-size:21px}
+.hr7-card h3{margin:2px 0 6px;font:800 19px/1.2 'League Spartan',sans-serif;color:#5b3e8e}
+.hr7-card p{margin:0;font-size:15px;line-height:1.5;color:#6c607e}
+.hr7-card .hs7-primary{background:linear-gradient(120deg,#7b64b9,#b08ac4);color:#fff}
+.hr7-card .hs7-link{color:#80649f}
+.hr7-card .hs7-note{margin-top:12px;color:#6c607e}
+.hr7-hour{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:16px;font-weight:600;color:#3d3454}
+.hr7-hour select{padding:9px 12px;border:1px solid #dfd4ed;border-radius:12px;background:#fff;font:600 16px 'League Spartan',sans-serif;color:#5b3e8e}
